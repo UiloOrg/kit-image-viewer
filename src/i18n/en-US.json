@@ -1,0 +1,16 @@
+{
+  "meta.title": "Image viewer",
+  "meta.description": "Full-screen image viewer with zoom, rotate, navigation, point/number indicators, Esc/arrow/wheel keys and focus restore.",
+  "props.images": "Image list.",
+  "props.index": "Current index.",
+  "props.open": "Whether the viewer is open.",
+  "props.zoom": "Whether zooming is enabled.",
+  "props.rotate": "Whether rotating is enabled.",
+  "props.indicators": "Indicator type.",
+  "props.closeOnBackdrop": "Whether clicking the backdrop closes the viewer.",
+  "events.update:open": "Emitted when the open state changes.",
+  "events.update:index": "Emitted when the index changes.",
+  "events.close": "Emitted when closed.",
+  "events.change": "Emitted when the image changes.",
+  "examples.BasicDemo": "Open the viewer"
+}

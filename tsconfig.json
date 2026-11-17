@@ -1,0 +1,9 @@
+{
+  "extends": "@uilo/lint-config/tsconfig",
+  "compilerOptions": {
+    "exactOptionalPropertyTypes": false,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src/**/*.ts", "src/**/*.vue"]
+}
