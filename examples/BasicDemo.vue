@@ -24,9 +24,17 @@ const index = ref(0);
 
 <template>
   <div class="demo-viewer">
-    <button type="button" class="demo-trigger" @click="open = true">打开查看器</button>
-    <p class="demo-hint">Esc 关闭，左右方向键切换，+/- 缩放。</p>
-    <UImageViewer v-model:open="open" v-model:index="index" :images="images" indicators="number" />
+    <section class="demo-item">
+      <h3 class="demo-item__title">打开查看器</h3>
+      <button type="button" class="demo-trigger" @click="open = true">打开查看器</button>
+      <p class="demo-hint">Esc 关闭，左右方向键切换，+/- 缩放。</p>
+      <UImageViewer
+        v-model:open="open"
+        v-model:index="index"
+        :images="images"
+        indicators="number"
+      />
+    </section>
   </div>
 </template>
 
@@ -51,5 +59,20 @@ const index = ref(0);
   margin: 0;
   color: var(--uilo-color-text-muted);
   font-size: var(--uilo-font-size-12);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
 }
 </style>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useUiloConfig } from '@uilo/kit-config';
-import { useScrollLock } from '@uilo/kit-overlay';
+import { useScrollLock, useZIndex } from '@uilo/kit-overlay';
 import { useControllableState } from '@uilo/kit-use-controllable-state';
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 
@@ -40,6 +40,10 @@ const { state: openState, setState: setOpen } = useControllableState<boolean>({
 });
 
 useScrollLock(computed(() => openState.value));
+const zIndex = useZIndex(
+  'modal',
+  computed(() => openState.value),
+);
 
 const list = computed<{ src: string; alt?: string }[]>(() =>
   props.images.map((image: ViewerImage) =>
@@ -123,6 +127,7 @@ onBeforeUnmount(() => {
       v-if="openState"
       ref="dialogRef"
       class="u-image-viewer"
+      :style="zIndex === undefined ? undefined : { zIndex }"
       role="dialog"
       aria-modal="true"
       :aria-label="labels.close"
@@ -191,7 +196,7 @@ onBeforeUnmount(() => {
 .u-image-viewer {
   position: fixed;
   inset: 0;
-  z-index: var(--uilo-z-overlay, 2000);
+  z-index: var(--uilo-z-modal, 3000);
   display: flex;
   align-items: center;
   justify-content: center;

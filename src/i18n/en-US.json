@@ -12,5 +12,5 @@
   "events.update:index": "Emitted when the index changes.",
   "events.close": "Emitted when closed.",
   "events.change": "Emitted when the image changes.",
-  "examples.BasicDemo": "Open the viewer"
+  "examples.BasicDemo": "Basic viewer"
 }
