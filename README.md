@@ -1,22 +1,19 @@
 # UImageViewer 图片查看器
 
-> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+简体中文 | [English](https://github.com/UiloOrg/kit-image-viewer/blob/main/README.en.md)
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
 
 全屏图片查看：缩放、旋转、切换、点/数字指示器、Esc/方向键/滚轮与焦点恢复，支持减少动画偏好。
 
 - 分类：浮层
 - 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-image-viewer](https://github.com/UiloOrg/kit-image-viewer)
 
 ## 安装
 
 ```bash
 pnpm add @uilo/kit-image-viewer
-```
-
-按需引入样式：
-
-```ts
-import '@uilo/kit-image-viewer/style.css';
 ```
 
 ## 使用
@@ -48,9 +45,17 @@ const index = ref(0);
 
 <template>
   <div class="demo-viewer">
-    <button type="button" class="demo-trigger" @click="open = true">打开查看器</button>
-    <p class="demo-hint">Esc 关闭，左右方向键切换，+/- 缩放。</p>
-    <UImageViewer v-model:open="open" v-model:index="index" :images="images" indicators="number" />
+    <section class="demo-item">
+      <h3 class="demo-item__title">打开查看器</h3>
+      <button type="button" class="demo-trigger" @click="open = true">打开查看器</button>
+      <p class="demo-hint">Esc 关闭，左右方向键切换，+/- 缩放。</p>
+      <UImageViewer
+        v-model:open="open"
+        v-model:index="index"
+        :images="images"
+        indicators="number"
+      />
+    </section>
   </div>
 </template>
 
@@ -76,8 +81,27 @@ const index = ref(0);
   color: var(--uilo-color-text-muted);
   font-size: var(--uilo-font-size-12);
 }
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
 </style>
 ```
+
+## 示例
+
+- `BasicDemo.vue`：基础查看器
 
 ## API
 
@@ -102,6 +126,20 @@ const index = ref(0);
 | `close`        | `[]`              | 关闭。         |
 | `change`       | `[index: number]` | 图片切换。     |
 
-## 示例
+### 类型定义
 
-- `BasicDemo.vue`：基础用法
+#### `ViewerImage`
+
+查看器图片：地址或带替代文本的对象。
+
+```ts
+string | { src: string; alt?: string }
+```
+
+#### `ImageViewerIndicators`
+
+指示器形态。
+
+```ts
+'point' | 'number' | 'none';
+```

@@ -1,22 +1,19 @@
 # UImageViewer Image viewer
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-image-viewer/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Full-screen image viewer with zoom, rotate, navigation, point/number indicators, Esc/arrow/wheel keys and focus restore.
 
 - Category：Overlay
 - Since：0.1.0
+- Repository：[UiloOrg/kit-image-viewer](https://github.com/UiloOrg/kit-image-viewer)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-image-viewer
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-image-viewer/style.css';
 ```
 
 ## Usage
@@ -48,9 +45,17 @@ const index = ref(0);
 
 <template>
   <div class="demo-viewer">
-    <button type="button" class="demo-trigger" @click="open = true">Open viewer</button>
-    <p class="demo-hint">Esc closes, arrow keys navigate, +/- zooms.</p>
-    <UImageViewer v-model:open="open" v-model:index="index" :images="images" indicators="number" />
+    <section class="demo-item">
+      <h3 class="demo-item__title">Open viewer</h3>
+      <button type="button" class="demo-trigger" @click="open = true">Open viewer</button>
+      <p class="demo-hint">Esc closes, arrow keys navigate, +/- zooms.</p>
+      <UImageViewer
+        v-model:open="open"
+        v-model:index="index"
+        :images="images"
+        indicators="number"
+      />
+    </section>
   </div>
 </template>
 
@@ -76,8 +81,27 @@ const index = ref(0);
   color: var(--uilo-color-text-muted);
   font-size: var(--uilo-font-size-12);
 }
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
 </style>
 ```
+
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic viewer
 
 ## API
 
@@ -102,6 +126,20 @@ const index = ref(0);
 | `close`        | `[]`              | Emitted when closed.                 |
 | `change`       | `[index: number]` | Emitted when the image changes.      |
 
-## Examples
+### Type definitions
 
-- `BasicDemo.en-US.vue`: Open the viewer
+#### `ViewerImage`
+
+Viewer image: a URL or an object with alt text.
+
+```ts
+string | { src: string; alt?: string }
+```
+
+#### `ImageViewerIndicators`
+
+Indicator type.
+
+```ts
+'point' | 'number' | 'none';
+```
