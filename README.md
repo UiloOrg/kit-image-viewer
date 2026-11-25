@@ -1,22 +1,22 @@
-# UImageViewer 图片查看器
+# UImageViewer Image viewer
 
-简体中文 | [English](https://github.com/UiloOrg/kit-image-viewer/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-image-viewer/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-全屏图片查看：缩放、旋转、切换、点/数字指示器、Esc/方向键/滚轮与焦点恢复，支持减少动画偏好。
+Full-screen image viewer with zoom, rotate, navigation, point/number indicators, Esc/arrow/wheel keys and focus restore.
 
-- 分类：浮层
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-image-viewer](https://github.com/UiloOrg/kit-image-viewer)
+- Category：Overlay
+- Since：0.1.0
+- Repository：[UiloOrg/kit-image-viewer](https://github.com/UiloOrg/kit-image-viewer)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-image-viewer
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -27,15 +27,15 @@ import { UImageViewer } from '@uilo/kit-image-viewer';
 const images = [
   {
     src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='320'%3E%3Crect width='480' height='320' fill='%234F7CFF'/%3E%3C/svg%3E",
-    alt: '蓝色封面',
+    alt: 'Blue cover',
   },
   {
     src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='320'%3E%3Crect width='480' height='320' fill='%2322C55E'/%3E%3C/svg%3E",
-    alt: '绿色封面',
+    alt: 'Green cover',
   },
   {
     src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='320'%3E%3Crect width='480' height='320' fill='%23F59E0B'/%3E%3C/svg%3E",
-    alt: '橙色封面',
+    alt: 'Amber cover',
   },
 ];
 
@@ -46,9 +46,9 @@ const index = ref(0);
 <template>
   <div class="demo-viewer">
     <section class="demo-item">
-      <h3 class="demo-item__title">打开查看器</h3>
-      <button type="button" class="demo-trigger" @click="open = true">打开查看器</button>
-      <p class="demo-hint">Esc 关闭，左右方向键切换，+/- 缩放。</p>
+      <h3 class="demo-item__title">Open viewer</h3>
+      <button type="button" class="demo-trigger" @click="open = true">Open viewer</button>
+      <p class="demo-hint">Esc closes, arrow keys navigate, +/- zooms.</p>
       <UImageViewer
         v-model:open="open"
         v-model:index="index"
@@ -99,38 +99,38 @@ const index = ref(0);
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础查看器
+- `BasicDemo.en-US.vue`: Basic viewer
 
 ## API
 
-### 属性
+### Props
 
-| 属性               | 类型                    | 默认值    | 说明               |
-| ------------------ | ----------------------- | --------- | ------------------ |
-| `images`           | `ViewerImage[]`         | `—`       | 图片列表。         |
-| `index?`           | `number`                | `—`       | 当前索引。         |
-| `open?`            | `boolean`               | `—`       | 是否打开。         |
-| `zoom?`            | `boolean`               | `true`    | 是否允许缩放。     |
-| `rotate?`          | `boolean`               | `true`    | 是否允许旋转。     |
-| `indicators?`      | `ImageViewerIndicators` | `'point'` | 指示器形态。       |
-| `closeOnBackdrop?` | `boolean`               | `true`    | 点击背景是否关闭。 |
+| Prop               | Type                    | Default   | Description                                      |
+| ------------------ | ----------------------- | --------- | ------------------------------------------------ |
+| `images`           | `ViewerImage[]`         | `—`       | Image list.                                      |
+| `index?`           | `number`                | `—`       | Current index.                                   |
+| `open?`            | `boolean`               | `—`       | Whether the viewer is open.                      |
+| `zoom?`            | `boolean`               | `true`    | Whether zooming is enabled.                      |
+| `rotate?`          | `boolean`               | `true`    | Whether rotating is enabled.                     |
+| `indicators?`      | `ImageViewerIndicators` | `'point'` | Indicator type.                                  |
+| `closeOnBackdrop?` | `boolean`               | `true`    | Whether clicking the backdrop closes the viewer. |
 
-### 事件
+### Events
 
-| 事件           | 参数              | 说明           |
-| -------------- | ----------------- | -------------- |
-| `update:open`  | `[open: boolean]` | 打开状态变化。 |
-| `update:index` | `[index: number]` | 索引变化。     |
-| `close`        | `[]`              | 关闭。         |
-| `change`       | `[index: number]` | 图片切换。     |
+| Event          | Payload           | Description                          |
+| -------------- | ----------------- | ------------------------------------ |
+| `update:open`  | `[open: boolean]` | Emitted when the open state changes. |
+| `update:index` | `[index: number]` | Emitted when the index changes.      |
+| `close`        | `[]`              | Emitted when closed.                 |
+| `change`       | `[index: number]` | Emitted when the image changes.      |
 
-### 类型定义
+### Type definitions
 
 #### `ViewerImage`
 
-查看器图片：地址或带替代文本的对象。
+Viewer image: a URL or an object with alt text.
 
 ```ts
 string | { src: string; alt?: string }
@@ -138,7 +138,7 @@ string | { src: string; alt?: string }
 
 #### `ImageViewerIndicators`
 
-指示器形态。
+Indicator type.
 
 ```ts
 'point' | 'number' | 'none';

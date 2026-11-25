@@ -31,7 +31,7 @@
     "ci": "uilo-ci",
     "dev": "vite build --watch",
     "test:watch": "vitest",
-    "docs:gen": "uilo-docs --root . --standalone && prettier --write README.md README.en.md",
+    "docs:gen": "uilo-docs --root . --standalone && prettier --write README.md README.zh-CN.md",
     "test:e2e": "playwright test"
   },
   "peerDependencies": {
@@ -40,7 +40,7 @@
   "devDependencies": {
     "@playwright/test": "^1.49.1",
     "@uilo/cli-config": "^0.1.1",
-    "@uilo/cli-docs": "^0.1.2",
+    "@uilo/cli-docs": "^0.2.0",
     "@uilo/cli-rules": "^0.1.0",
     "@uilo/lint-config": "^0.1.1",
     "@uilo/test-utils": "^0.1.0",
