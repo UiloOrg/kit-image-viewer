@@ -2,7 +2,7 @@
 
 [English](https://github.com/UiloOrg/kit-image-viewer/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
 
 全屏图片查看：缩放、旋转、切换、点/数字指示器、Esc/方向键/滚轮与焦点恢复，支持减少动画偏好。
 

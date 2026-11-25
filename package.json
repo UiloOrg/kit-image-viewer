@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-image-viewer",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Uilo 前端浮层 UImageViewer 图片查看器",
   "type": "module",
   "main": "./dist/index.js",
@@ -83,5 +83,9 @@
     "@uilo/kit-use-controllable-state": "^0.1.1",
     "@uilo/kit-tokens": "^0.1.1",
     "@uilo/kit-style": "^0.1.0"
+  },
+  "uilo": {
+    "name": "UImageViewer",
+    "since": "0.1.0"
   }
 }

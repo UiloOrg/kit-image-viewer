@@ -4,4 +4,4 @@ export type {
   ImageViewerIndicators,
   Props as ImageViewerProps,
   ViewerImage,
-} from './image-viewer.types';
+} from './UImageViewer.vue';
