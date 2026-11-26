@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils';
+import { enableAutoUnmount, mount, type VueWrapper } from '@vue/test-utils';
 import { nextTick } from 'vue';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -10,15 +10,25 @@ const images = [
   { src: 'c.png', alt: 'C' },
 ];
 
-const dialog = (): HTMLElement | null => document.querySelector('.u-image-viewer');
+let current: VueWrapper | null = null;
+
+const mountViewer = (options: Parameters<typeof mount>[1]): VueWrapper => {
+  current = mount(UImageViewer, options);
+  return current;
+};
+
+const dialog = (): HTMLElement | null =>
+  (current?.vm as unknown as { root: HTMLElement | null } | undefined)?.root ?? null;
+
+enableAutoUnmount(afterEach);
 
 afterEach(() => {
-  document.body.innerHTML = '';
+  current = null;
 });
 
 describe('UImageViewer', () => {
   it('打开时渲染全屏对话框', () => {
-    mount(UImageViewer, { props: { images, open: true }, attachTo: document.body });
+    mountViewer({ props: { images, open: true }, attachTo: document.body });
     expect(dialog()).not.toBeNull();
     expect(dialog()?.getAttribute('role')).toBe('dialog');
     expect(
@@ -27,7 +37,7 @@ describe('UImageViewer', () => {
   });
 
   it('关闭按钮使用图标并点击关闭', async () => {
-    const wrapper = mount(UImageViewer, {
+    const wrapper = mountViewer({
       props: { images, open: true },
       attachTo: document.body,
     });
@@ -40,7 +50,7 @@ describe('UImageViewer', () => {
   });
 
   it('Esc 关闭并发出事件', async () => {
-    const wrapper = mount(UImageViewer, {
+    const wrapper = mountViewer({
       props: { images, open: true },
       attachTo: document.body,
     });
@@ -51,7 +61,7 @@ describe('UImageViewer', () => {
   });
 
   it('触摸水平滑动切换，垂直滑动与轻点不切换', async () => {
-    const wrapper = mount(UImageViewer, {
+    const wrapper = mountViewer({
       props: { images, open: true },
       attachTo: document.body,
     });
@@ -72,7 +82,7 @@ describe('UImageViewer', () => {
     await nextTick();
     expect(wrapper.emitted('update:index')?.[1]).toEqual([0]);
 
-    const vertical = mount(UImageViewer, {
+    const vertical = mountViewer({
       props: { images, open: true },
       attachTo: document.body,
     });
@@ -88,7 +98,7 @@ describe('UImageViewer', () => {
   });
 
   it('双指缩放且不触发切换，滚轮可缩放', async () => {
-    const wrapper = mount(UImageViewer, {
+    const wrapper = mountViewer({
       props: { images, open: true },
       attachTo: document.body,
     });
@@ -122,8 +132,71 @@ describe('UImageViewer', () => {
     expect(image.style.transform).toContain('scale(2.25)');
   });
 
+  it('缩放后拖动平移图片且不触发切换', async () => {
+    const wrapper = mountViewer({
+      props: { images, open: true },
+      attachTo: document.body,
+    });
+    const root = dialog() as HTMLElement;
+    const carousel = root.querySelector('.u-carousel') as HTMLElement;
+    const activeImage = (): HTMLImageElement =>
+      root.querySelector(
+        '.u-carousel__slide:not(.is-clone) .u-image-viewer__img',
+      ) as HTMLImageElement;
+    const pointer = (type: string, x: number, y: number): MouseEvent =>
+      new MouseEvent(type, { clientX: x, clientY: y, bubbles: true });
+
+    (root.querySelector('[aria-label="放大"]') as HTMLButtonElement).click();
+    (root.querySelector('[aria-label="放大"]') as HTMLButtonElement).click();
+    await nextTick();
+    expect(activeImage().style.transform).toContain('scale(1.5)');
+
+    carousel.dispatchEvent(pointer('pointerdown', 100, 100));
+    carousel.dispatchEvent(pointer('pointermove', 140, 120));
+    carousel.dispatchEvent(pointer('pointerup', 140, 120));
+    await nextTick();
+
+    expect(wrapper.emitted('update:index')).toBeUndefined();
+    expect(activeImage().style.transform).toContain('translate3d(40px, 20px, 0px)');
+    expect(activeImage().style.transform).toContain('scale(1.5)');
+
+    root.click();
+    await nextTick();
+    expect(wrapper.emitted('close')).toBeUndefined();
+
+    const reset = root.querySelector('[aria-label="重置"]') as HTMLButtonElement;
+    reset.dispatchEvent(pointer('pointerdown', 100, 100));
+    reset.dispatchEvent(pointer('pointerup', 100, 100));
+    reset.click();
+    await nextTick();
+    expect(wrapper.emitted('close')).toBeUndefined();
+    expect(activeImage().style.transform).toBe('translate3d(0px, 0px, 0px) scale(1) rotate(0deg)');
+  });
+
+  it('显式开启背景关闭时，平移后的遮罩点击仍可关闭', async () => {
+    const wrapper = mountViewer({
+      props: { images, open: true, closeOnBackdrop: true },
+      attachTo: document.body,
+    });
+    const root = dialog() as HTMLElement;
+    const carousel = root.querySelector('.u-carousel') as HTMLElement;
+    const pointer = (type: string, x: number, y: number): MouseEvent =>
+      new MouseEvent(type, { clientX: x, clientY: y, bubbles: true });
+
+    (root.querySelector('[aria-label="放大"]') as HTMLButtonElement).click();
+    await nextTick();
+    carousel.dispatchEvent(pointer('pointerdown', 100, 100));
+    carousel.dispatchEvent(pointer('pointermove', 140, 120));
+    carousel.dispatchEvent(pointer('pointerup', 140, 120));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    (root.querySelector('.u-image-viewer__stage') as HTMLElement).click();
+    await nextTick();
+    expect(wrapper.emitted('close')).toHaveLength(1);
+  });
+
   it('工具栏使用图标按钮并在缩放边界禁用', async () => {
-    mount(UImageViewer, { props: { images, open: true }, attachTo: document.body });
+    mountViewer({ props: { images, open: true }, attachTo: document.body });
     const toolbar = dialog()?.querySelector('.u-image-viewer__toolbar') as HTMLElement;
     expect(toolbar.querySelectorAll('button svg')).toHaveLength(4);
     const zoomIn = toolbar.querySelector('[aria-label="放大"]') as HTMLButtonElement;
@@ -133,7 +206,7 @@ describe('UImageViewer', () => {
   });
 
   it('方向键切换并循环', async () => {
-    const wrapper = mount(UImageViewer, {
+    const wrapper = mountViewer({
       props: { images, open: true },
       attachTo: document.body,
     });
@@ -146,7 +219,7 @@ describe('UImageViewer', () => {
   });
 
   it('工具栏缩放与旋转改变当前图片变换', async () => {
-    mount(UImageViewer, { props: { images, open: true }, attachTo: document.body });
+    mountViewer({ props: { images, open: true }, attachTo: document.body });
     const image = dialog()?.querySelector(
       '.u-carousel__slide:not(.is-clone) .u-image-viewer__img',
     ) as HTMLImageElement;
@@ -160,26 +233,33 @@ describe('UImageViewer', () => {
   });
 
   it('数字与点指示器按配置渲染', async () => {
-    const wrapper = mount(UImageViewer, {
+    const wrapper = mountViewer({
       props: { images, open: true, indicators: 'number' },
       attachTo: document.body,
     });
     expect(dialog()?.querySelector('.u-image-viewer__indicators')?.textContent).toContain('1 / 3');
     await wrapper.setProps({ indicators: 'point' });
-    expect(document.querySelectorAll('.u-image-viewer__point')).toHaveLength(3);
+    expect(dialog()?.querySelectorAll('.u-image-viewer__point')).toHaveLength(3);
   });
 
-  it('点击背景按配置关闭', async () => {
-    const wrapper = mount(UImageViewer, {
+  it('默认点击背景不关闭，显式开启后关闭', async () => {
+    const wrapper = mountViewer({
       props: { images, open: true },
       attachTo: document.body,
     });
     dialog()?.click();
     await nextTick();
-    expect(wrapper.emitted('close')).toHaveLength(1);
+    expect(wrapper.emitted('close')).toBeUndefined();
 
-    document.body.innerHTML = '';
-    const keeper = mount(UImageViewer, {
+    const closing = mountViewer({
+      props: { images, open: true, closeOnBackdrop: true },
+      attachTo: document.body,
+    });
+    dialog()?.click();
+    await nextTick();
+    expect(closing.emitted('close')).toHaveLength(1);
+
+    const keeper = mountViewer({
       props: { images, open: true, closeOnBackdrop: false },
       attachTo: document.body,
     });
@@ -192,7 +272,7 @@ describe('UImageViewer', () => {
 describe('UImageViewer subComponents API', () => {
   it('配置内部轮播 props 与事件，并暴露实例', async () => {
     const onChange = vi.fn();
-    const wrapper = mount(UImageViewer, {
+    const wrapper = mountViewer({
       props: {
         images,
         open: true,
@@ -226,7 +306,7 @@ describe('UImageViewer subComponents API', () => {
   });
 
   it('外层接管的 props 优先于内部配置', () => {
-    mount(UImageViewer, {
+    mountViewer({
       props: {
         images,
         open: true,
@@ -247,7 +327,7 @@ describe('UImageViewer subComponents API', () => {
   });
 
   it('关闭时内部轮播实例为空', () => {
-    const wrapper = mount(UImageViewer, { props: { images, open: false } });
+    const wrapper = mountViewer({ props: { images, open: false } });
     const exposed = wrapper.vm as unknown as { subComponents: { carousel: unknown } };
     expect(exposed.subComponents.carousel).toBeNull();
   });

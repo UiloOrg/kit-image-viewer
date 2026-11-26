@@ -22,6 +22,7 @@ const images = [
 ];
 const singleOpen = ref(false);
 const lockedOpen = ref(false);
+const backdropOpen = ref(false);
 </script>
 
 <template>
@@ -40,15 +41,22 @@ const lockedOpen = ref(false);
     </section>
 
     <section class="demo-item">
-      <h3 class="demo-item__title">Backdrop does not close</h3>
+      <h3 class="demo-item__title">Backdrop stays open by default</h3>
       <UButton @click="lockedOpen = true">Open viewer</UButton>
+      <UImageViewer v-model:open="lockedOpen" :images="images" indicators="point" />
+      <p class="demo-note">Default behavior: clicking the backdrop keeps it open.</p>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">Close on backdrop</h3>
+      <UButton @click="backdropOpen = true">Open viewer</UButton>
       <UImageViewer
-        v-model:open="lockedOpen"
+        v-model:open="backdropOpen"
         :images="images"
-        :close-on-backdrop="false"
+        :close-on-backdrop="true"
         indicators="point"
       />
-      <p class="demo-note">Clicking the backdrop keeps it open; use the close button or Escape.</p>
+      <p class="demo-note">Set close-on-backdrop to close when clicking the backdrop.</p>
     </section>
   </div>
 </template>

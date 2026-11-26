@@ -145,7 +145,7 @@ const show = (value: number): void => {
 | `zoom?`            | `boolean`               | `true`    | 是否允许缩放。     |
 | `rotate?`          | `boolean`               | `true`    | 是否允许旋转。     |
 | `indicators?`      | `ImageViewerIndicators` | `'point'` | 指示器形态。       |
-| `closeOnBackdrop?` | `boolean`               | `true`    | 点击背景是否关闭。 |
+| `closeOnBackdrop?` | `boolean`               | `false`   | 点击背景是否关闭。 |
 | `subComponents?`   | `SubComponents`         | `—`       | 内部组件配置。     |
 
 ### 事件

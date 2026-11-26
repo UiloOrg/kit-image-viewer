@@ -147,7 +147,7 @@ const show = (value: number): void => {
 | `zoom?`            | `boolean`               | `true`    | Whether zooming is enabled.                      |
 | `rotate?`          | `boolean`               | `true`    | Whether rotating is enabled.                     |
 | `indicators?`      | `ImageViewerIndicators` | `'point'` | Indicator type.                                  |
-| `closeOnBackdrop?` | `boolean`               | `true`    | Whether clicking the backdrop closes the viewer. |
+| `closeOnBackdrop?` | `boolean`               | `false`   | Whether clicking the backdrop closes the viewer. |
 | `subComponents?`   | `SubComponents`         | `—`       | Internal component configuration.                |
 
 ### Events

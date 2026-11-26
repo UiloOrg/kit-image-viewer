@@ -22,6 +22,7 @@ const images = [
 ];
 const singleOpen = ref(false);
 const lockedOpen = ref(false);
+const backdropOpen = ref(false);
 </script>
 
 <template>
@@ -40,15 +41,22 @@ const lockedOpen = ref(false);
     </section>
 
     <section class="demo-item">
-      <h3 class="demo-item__title">禁止背景关闭</h3>
+      <h3 class="demo-item__title">默认点击遮罩不关闭</h3>
       <UButton @click="lockedOpen = true">打开查看器</UButton>
+      <UImageViewer v-model:open="lockedOpen" :images="images" indicators="point" />
+      <p class="demo-note">默认行为：点击遮罩保持打开，使用右上角关闭按钮或 Esc。</p>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">允许点击遮罩关闭</h3>
+      <UButton @click="backdropOpen = true">打开查看器</UButton>
       <UImageViewer
-        v-model:open="lockedOpen"
+        v-model:open="backdropOpen"
         :images="images"
-        :close-on-backdrop="false"
+        :close-on-backdrop="true"
         indicators="point"
       />
-      <p class="demo-note">点击遮罩不会关闭，使用右上角关闭按钮或 Esc。</p>
+      <p class="demo-note">设置 close-on-backdrop 后，点击遮罩关闭。</p>
     </section>
   </div>
 </template>

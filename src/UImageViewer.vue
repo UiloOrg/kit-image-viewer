@@ -56,7 +56,7 @@ export interface Props {
   indicators?: ImageViewerIndicators;
   /**
    * 点击背景是否关闭。
-   * @default true
+   * @default false
    * @en Whether clicking the backdrop closes the viewer.
    */
   closeOnBackdrop?: boolean;
@@ -120,7 +120,7 @@ const props = withDefaults(defineProps<Props>(), {
   zoom: true,
   rotate: true,
   indicators: 'point',
-  closeOnBackdrop: true,
+  closeOnBackdrop: false,
   subComponents: () => ({}),
 });
 const emit = defineEmits<Emits>();
@@ -131,6 +131,8 @@ const dialogRef = ref<HTMLElement | null>(null);
 const carouselRef = ref<CarouselExpose | null>(null);
 const scale = ref(1);
 const rotation = ref(0);
+const offset = ref({ x: 0, y: 0 });
+const panning = ref(false);
 let previousFocus: HTMLElement | null = null;
 
 const { state: current, setState: setCurrent } = useControllableState<number>({
@@ -185,14 +187,16 @@ const onCarouselIndex = (index: number): void => {
   setCurrent(normalizeIndex(index));
 };
 
-const carouselProps = computed<CarouselProps>(() =>
-  mergeSubProps(props.subComponents?.carousel?.props ?? {}, {
+const carouselProps = computed<CarouselProps>(() => {
+  const inner = props.subComponents?.carousel?.props ?? {};
+  return mergeSubProps(inner, {
     items: list.value,
     index: current.value,
     indicators: 'none',
     arrows: false,
-  }),
-);
+    touchable: scale.value <= 1 ? (inner.touchable ?? true) : false,
+  });
+});
 
 const carouselEvents = computed(() =>
   mergeSubEvents(props.subComponents?.carousel?.events, {
@@ -203,11 +207,16 @@ const carouselEvents = computed(() =>
 const resetTransform = (): void => {
   scale.value = 1;
   rotation.value = 0;
+  offset.value = { x: 0, y: 0 };
+  panStart = null;
+  panning.value = false;
+  panMoved = false;
 };
 
 const zoomBy = (step: number): void => {
   if (!props.zoom) return;
   scale.value = Math.min(3, Math.max(0.5, Number((scale.value + step).toFixed(2))));
+  if (scale.value <= 1) offset.value = { x: 0, y: 0 };
 };
 
 const rotateBy = (): void => {
@@ -219,7 +228,13 @@ const close = (): void => {
   setOpen(false);
 };
 
+let suppressClick = false;
+
 const onBackdrop = (event: MouseEvent): void => {
+  if (suppressClick) {
+    suppressClick = false;
+    return;
+  }
   const target = event.target as Element | null;
   if (target?.closest?.('.u-image-viewer__img, button')) return;
   if (props.closeOnBackdrop) close();
@@ -240,6 +255,8 @@ const onWheel = (event: WheelEvent): void => {
 
 const pointers = new Map<number, { x: number; y: number }>();
 let pinchStart: { distance: number; scale: number } | null = null;
+let panStart: { x: number; y: number; offsetX: number; offsetY: number; id: number } | null = null;
+let panMoved = false;
 
 const pointerDistance = (): number => {
   const [first, second] = [...pointers.values()];
@@ -248,31 +265,79 @@ const pointerDistance = (): number => {
 };
 
 const onPointerDown = (event: PointerEvent): void => {
+  suppressClick = false;
   pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+  if ((event.target as Element | null)?.closest?.('button')) return;
   if (pointers.size === 2 && props.zoom) {
+    panStart = null;
+    panning.value = false;
     pinchStart = { distance: pointerDistance(), scale: scale.value };
+    return;
+  }
+  if (pointers.size === 1 && scale.value > 1 && props.zoom) {
+    suppressClick = false;
+    panMoved = false;
+    panStart = {
+      x: event.clientX,
+      y: event.clientY,
+      offsetX: offset.value.x,
+      offsetY: offset.value.y,
+      id: event.pointerId,
+    };
+    panning.value = true;
+    try {
+      (event.currentTarget as Element | null)?.setPointerCapture?.(event.pointerId);
+    } catch {
+      // 合成事件没有活动指针时忽略
+    }
   }
 };
 
-const onPointerMove = (event: PointerEvent): void => {
-  if (!pointers.has(event.pointerId)) return;
-  pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+const updatePan = (event: PointerEvent): boolean => {
+  if (!panStart || event.pointerId !== panStart.id || pointers.size !== 1) return false;
+  const dx = event.clientX - panStart.x;
+  const dy = event.clientY - panStart.y;
+  if (Math.abs(dx) > 4 || Math.abs(dy) > 4) panMoved = true;
+  offset.value = { x: panStart.offsetX + dx, y: panStart.offsetY + dy };
+  return true;
+};
+
+const updatePinch = (): void => {
   if (!pinchStart || pointers.size < 2 || !props.zoom) return;
   const distance = pointerDistance();
   if (pinchStart.distance <= 0 || distance <= 0) return;
   const next = pinchStart.scale * (distance / pinchStart.distance);
   scale.value = Math.min(3, Math.max(0.5, Number(next.toFixed(2))));
+  if (scale.value <= 1) offset.value = { x: 0, y: 0 };
 };
 
-const onPointerUp = (event: PointerEvent): void => {
-  pointers.delete(event.pointerId);
-  if (pointers.size < 2) pinchStart = null;
+const onPointerMove = (event: PointerEvent): void => {
+  if (!pointers.has(event.pointerId)) return;
+  pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+  if (updatePan(event)) return;
+  updatePinch();
 };
 
-const onPointerCancel = (event: PointerEvent): void => {
+const stopPan = (): void => {
+  panStart = null;
+  panning.value = false;
+  if (panMoved) {
+    suppressClick = true;
+    setTimeout(() => {
+      suppressClick = false;
+    }, 0);
+  }
+  panMoved = false;
+};
+
+const endPointer = (event: PointerEvent): void => {
   pointers.delete(event.pointerId);
   if (pointers.size < 2) pinchStart = null;
+  if (panStart?.id === event.pointerId) stopPan();
 };
+
+const onPointerUp = endPointer;
+const onPointerCancel = endPointer;
 
 watch(openState, (open) => {
   if (open) {
@@ -314,6 +379,7 @@ defineExpose({
       v-if="openState"
       ref="dialogRef"
       class="u-image-viewer"
+      :class="{ 'is-zoomed': scale > 1, 'is-panning': panning }"
       :style="zIndex === undefined ? undefined : { zIndex }"
       role="dialog"
       aria-modal="true"
@@ -353,7 +419,13 @@ defineExpose({
               :src="itemSrc(item)"
               :alt="itemAlt(item)"
               draggable="false"
-              :style="active ? { transform: `scale(${scale}) rotate(${rotation}deg)` } : undefined"
+              :style="
+                active
+                  ? {
+                      transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${scale}) rotate(${rotation}deg)`,
+                    }
+                  : undefined
+              "
               @wheel.prevent="onWheel"
             />
           </div>
@@ -435,6 +507,18 @@ defineExpose({
   touch-action: none;
   overscroll-behavior: none;
   background: var(--uilo-color-media-backdrop);
+}
+
+.u-image-viewer.is-panning {
+  user-select: none;
+}
+
+.u-image-viewer.is-zoomed .u-image-viewer__img {
+  cursor: grab;
+}
+
+.u-image-viewer.is-panning .u-image-viewer__img {
+  cursor: grabbing;
 }
 
 .u-image-viewer:focus {
