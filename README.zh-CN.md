@@ -24,77 +24,105 @@ import { ref } from 'vue';
 
 import { UImageViewer } from '@uilo/kit-image-viewer';
 
-const images = [
-  {
-    src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='320'%3E%3Crect width='480' height='320' fill='%234F7CFF'/%3E%3C/svg%3E",
-    alt: '蓝色封面',
-  },
-  {
-    src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='320'%3E%3Crect width='480' height='320' fill='%2322C55E'/%3E%3C/svg%3E",
-    alt: '绿色封面',
-  },
-  {
-    src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='320'%3E%3Crect width='480' height='320' fill='%23F59E0B'/%3E%3C/svg%3E",
-    alt: '橙色封面',
-  },
-];
+const cover = (from: string, to: string, label: string): string =>
+  `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640">` +
+      `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">` +
+      `<stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/>` +
+      `</linearGradient></defs>` +
+      `<rect width="960" height="640" fill="url(#g)"/>` +
+      `<text x="72" y="556" fill="rgba(255,255,255,0.9)" font-family="system-ui,sans-serif" font-size="120" font-weight="700">${label}</text>` +
+      `</svg>`,
+  )}`;
 
-const open = ref(false);
+const images = [
+  { src: cover('#4F7CFF', '#22C55E', '01'), alt: '蓝色封面' },
+  { src: cover('#F59E0B', '#F43F5E', '02'), alt: '橙色封面' },
+  { src: cover('#8B5CF6', '#0EA5E9', '03'), alt: '紫色封面' },
+];
 const index = ref(0);
+const open = ref(false);
+
+const show = (value: number): void => {
+  index.value = value;
+  open.value = true;
+};
 </script>
 
 <template>
-  <div class="demo-viewer">
-    <section class="demo-item">
-      <h3 class="demo-item__title">打开查看器</h3>
-      <button type="button" class="demo-trigger" @click="open = true">打开查看器</button>
-      <p class="demo-hint">Esc 关闭，左右方向键切换，+/- 缩放。</p>
-      <UImageViewer
-        v-model:open="open"
-        v-model:index="index"
-        :images="images"
-        indicators="number"
-      />
-    </section>
+  <div class="viewer-basic">
+    <div class="viewer-thumbs">
+      <button
+        v-for="(image, itemIndex) in images"
+        :key="image.alt"
+        type="button"
+        class="viewer-thumb"
+        @click="show(itemIndex)"
+      >
+        <img :src="image.src" :alt="image.alt" />
+        <span class="viewer-thumb__index">{{ itemIndex + 1 }}</span>
+      </button>
+    </div>
+    <p class="viewer-hint">点击封面打开查看器，支持滑动、方向键与滚轮缩放。</p>
+    <UImageViewer v-model:open="open" v-model:index="index" :images="images" indicators="point" />
   </div>
 </template>
 
 <style scoped>
-.demo-viewer {
-  display: flex;
-  flex-direction: column;
-  gap: var(--uilo-space-2);
-  align-items: flex-start;
+.viewer-basic {
+  display: grid;
+  gap: var(--uilo-space-3);
 }
 
-.demo-trigger {
-  padding: var(--uilo-space-2) var(--uilo-space-3);
-  color: var(--uilo-color-text-inverse);
-  cursor: pointer;
-  background: var(--uilo-color-action-primary);
-  border: 0;
+.viewer-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--uilo-space-3);
+  max-width: 520px;
+}
+
+.viewer-thumb {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  border: 1px solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-md);
+  cursor: pointer;
 }
 
-.demo-hint {
+.viewer-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.viewer-thumb__index {
+  position: absolute;
+  right: var(--uilo-space-2);
+  bottom: var(--uilo-space-2);
+  padding: 0 var(--uilo-space-2);
+  border-radius: var(--uilo-radius-full);
+  background: var(--uilo-color-media-toolbar-bg);
+  color: var(--uilo-color-media-fg);
+  font-size: var(--uilo-font-size-12);
+  line-height: var(--uilo-line-height-snug);
+}
+
+.viewer-thumb:hover {
+  border-color: var(--uilo-color-border-strong);
+}
+
+.viewer-thumb:focus-visible {
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
+  outline-offset: var(--uilo-focus-ring-offset);
+}
+
+.viewer-hint {
   margin: 0;
   color: var(--uilo-color-text-muted);
   font-size: var(--uilo-font-size-12);
-}
-
-.demo-item {
-  display: grid;
-  justify-items: start;
-  flex: 1 1 100%;
-  gap: var(--uilo-space-2);
-  min-width: 0;
-}
-
-.demo-item__title {
-  margin: 0;
-  color: var(--uilo-color-text-secondary);
-  font-size: var(--uilo-font-size-13);
-  font-weight: var(--uilo-font-weight-medium);
 }
 </style>
 ```
@@ -102,6 +130,8 @@ const index = ref(0);
 ## 示例
 
 - `BasicDemo.vue`：基础查看器
+- `NumberDemo.vue`：数字指示器与事件
+- `OptionsDemo.vue`：只读与关闭控制
 
 ## API
 
@@ -116,6 +146,7 @@ const index = ref(0);
 | `rotate?`          | `boolean`               | `true`    | 是否允许旋转。     |
 | `indicators?`      | `ImageViewerIndicators` | `'point'` | 指示器形态。       |
 | `closeOnBackdrop?` | `boolean`               | `true`    | 点击背景是否关闭。 |
+| `subComponents?`   | `SubComponents`         | `—`       | 内部组件配置。     |
 
 ### 事件
 
@@ -125,6 +156,17 @@ const index = ref(0);
 | `update:index` | `[index: number]` | 索引变化。     |
 | `close`        | `[]`              | 关闭。         |
 | `change`       | `[index: number]` | 图片切换。     |
+
+### 实例方法
+
+| 方法            | 类型                                   | 说明                 |
+| --------------- | -------------------------------------- | -------------------- |
+| `root`          | `HTMLElement \| null`                  | 根元素。             |
+| `subComponents` | `{ carousel: CarouselExpose \| null }` | 内部组件实例。       |
+| `next`          | `(step?: number) => void`              | 前进或后退指定步数。 |
+| `prev`          | `() => void`                           | 上一张。             |
+| `jump`          | `(index: number) => void`              | 跳到指定索引。       |
+| `close`         | `() => void`                           | 关闭查看器。         |
 
 ### 类型定义
 
@@ -143,3 +185,20 @@ string | { src: string; alt?: string }
 ```ts
 'point' | 'number' | 'none';
 ```
+
+#### `SubComponents`
+
+内部组件配置。
+
+| 字段        | 类型                      | 默认值 | 说明       |
+| ----------- | ------------------------- | ------ | ---------- |
+| `carousel?` | `ImageViewerCarouselPart` | `—`    | 内部轮播。 |
+
+#### `ImageViewerCarouselPart`
+
+内部轮播配置。
+
+| 字段      | 类型                           | 默认值 | 说明                                                                |
+| --------- | ------------------------------ | ------ | ------------------------------------------------------------------- |
+| `props?`  | `Partial<CarouselProps>`       | `—`    | 轮播 props；`items`、`index`、`indicators`、`arrows` 由查看器接管。 |
+| `events?` | `EventHandlers<CarouselEmits>` | `—`    | 轮播事件。                                                          |

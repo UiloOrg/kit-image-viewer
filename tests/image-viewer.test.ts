@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { nextTick } from 'vue';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import UImageViewer from '../src/UImageViewer.vue';
 
@@ -21,7 +21,9 @@ describe('UImageViewer', () => {
     mount(UImageViewer, { props: { images, open: true }, attachTo: document.body });
     expect(dialog()).not.toBeNull();
     expect(dialog()?.getAttribute('role')).toBe('dialog');
-    expect(dialog()?.querySelector('img')?.getAttribute('alt')).toBe('A');
+    expect(
+      dialog()?.querySelector('.u-carousel__slide:not(.is-clone) img')?.getAttribute('alt'),
+    ).toBe('A');
   });
 
   it('关闭按钮使用图标并点击关闭', async () => {
@@ -54,16 +56,19 @@ describe('UImageViewer', () => {
       attachTo: document.body,
     });
     const root = dialog() as HTMLElement;
+    const carousel = root.querySelector('.u-carousel') as HTMLElement;
     const pointer = (type: string, x: number, y: number): MouseEvent =>
       new MouseEvent(type, { clientX: x, clientY: y, bubbles: true });
 
-    root.dispatchEvent(pointer('pointerdown', 200, 100));
-    root.dispatchEvent(pointer('pointerup', 100, 110));
+    carousel.dispatchEvent(pointer('pointerdown', 200, 100));
+    carousel.dispatchEvent(pointer('pointermove', 100, 100));
+    carousel.dispatchEvent(pointer('pointerup', 100, 100));
     await nextTick();
     expect(wrapper.emitted('update:index')?.[0]).toEqual([1]);
 
-    root.dispatchEvent(pointer('pointerdown', 100, 100));
-    root.dispatchEvent(pointer('pointerup', 220, 90));
+    carousel.dispatchEvent(pointer('pointerdown', 100, 100));
+    carousel.dispatchEvent(pointer('pointermove', 220, 100));
+    carousel.dispatchEvent(pointer('pointerup', 220, 100));
     await nextTick();
     expect(wrapper.emitted('update:index')?.[1]).toEqual([0]);
 
@@ -71,11 +76,13 @@ describe('UImageViewer', () => {
       props: { images, open: true },
       attachTo: document.body,
     });
-    const verticalRoot = dialog() as HTMLElement;
-    verticalRoot.dispatchEvent(pointer('pointerdown', 100, 100));
-    verticalRoot.dispatchEvent(pointer('pointerup', 160, 300));
-    verticalRoot.dispatchEvent(pointer('pointerdown', 100, 100));
-    verticalRoot.dispatchEvent(pointer('pointerup', 108, 104));
+    const verticalCarousel = dialog()?.querySelector('.u-carousel') as HTMLElement;
+    verticalCarousel.dispatchEvent(pointer('pointerdown', 100, 100));
+    verticalCarousel.dispatchEvent(pointer('pointermove', 100, 300));
+    verticalCarousel.dispatchEvent(pointer('pointerup', 100, 300));
+    verticalCarousel.dispatchEvent(pointer('pointerdown', 100, 100));
+    verticalCarousel.dispatchEvent(pointer('pointermove', 108, 104));
+    verticalCarousel.dispatchEvent(pointer('pointerup', 108, 104));
     await nextTick();
     expect(vertical.emitted('update:index')).toBeUndefined();
   });
@@ -86,7 +93,9 @@ describe('UImageViewer', () => {
       attachTo: document.body,
     });
     const root = dialog() as HTMLElement;
-    const image = root.querySelector('img') as HTMLImageElement;
+    const image = root.querySelector(
+      '.u-carousel__slide:not(.is-clone) .u-image-viewer__img',
+    ) as HTMLImageElement;
     const pointer = (type: string, x: number, y: number, id: number): MouseEvent => {
       const event = new MouseEvent(type, { clientX: x, clientY: y, bubbles: true });
       Object.defineProperty(event, 'pointerId', { value: id });
@@ -98,6 +107,10 @@ describe('UImageViewer', () => {
     root.dispatchEvent(pointer('pointermove', 300, 100, 2));
     await nextTick();
     expect(image.style.transform).toContain('scale(2)');
+    const inactive = root.querySelectorAll(
+      '.u-carousel__slide:not(.is-clone) .u-image-viewer__img',
+    )[1] as HTMLImageElement;
+    expect(inactive.style.transform).toBe('');
 
     root.dispatchEvent(pointer('pointerup', 300, 100, 2));
     root.dispatchEvent(pointer('pointerup', 100, 100, 1));
@@ -132,9 +145,11 @@ describe('UImageViewer', () => {
     expect(wrapper.emitted('update:index')?.[1]).toEqual([0]);
   });
 
-  it('工具栏缩放与旋转改变变换', async () => {
+  it('工具栏缩放与旋转改变当前图片变换', async () => {
     mount(UImageViewer, { props: { images, open: true }, attachTo: document.body });
-    const image = dialog()?.querySelector('img') as HTMLImageElement;
+    const image = dialog()?.querySelector(
+      '.u-carousel__slide:not(.is-clone) .u-image-viewer__img',
+    ) as HTMLImageElement;
     expect(image.style.transform).toContain('scale(1)');
     (dialog()?.querySelector('[aria-label="放大"]') as HTMLButtonElement).click();
     await nextTick();
@@ -171,5 +186,69 @@ describe('UImageViewer', () => {
     dialog()?.click();
     await nextTick();
     expect(keeper.emitted('close')).toBeUndefined();
+  });
+});
+
+describe('UImageViewer subComponents API', () => {
+  it('配置内部轮播 props 与事件，并暴露实例', async () => {
+    const onChange = vi.fn();
+    const wrapper = mount(UImageViewer, {
+      props: {
+        images,
+        open: true,
+        subComponents: {
+          carousel: { props: { duration: 1200 }, events: { change: onChange } },
+        },
+      },
+      attachTo: document.body,
+    });
+    const track = dialog()?.querySelector('.u-carousel__track') as HTMLElement;
+    expect(track.getAttribute('style')).toContain('transition-duration: 1200ms');
+
+    (dialog()?.querySelector('.u-image-viewer__nav--next') as HTMLButtonElement).click();
+    await nextTick();
+    expect(onChange).toHaveBeenCalledWith(1);
+    expect(wrapper.emitted('update:index')?.[0]).toEqual([1]);
+
+    const exposed = wrapper.vm as unknown as {
+      subComponents: { carousel: { next: (step?: number) => void } | null };
+      next: () => void;
+      close: () => void;
+    };
+    expect(exposed.subComponents.carousel).toBeTruthy();
+    exposed.next();
+    await nextTick();
+    expect(wrapper.emitted('update:index')?.at(-1)).toEqual([2]);
+
+    exposed.close();
+    await nextTick();
+    expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false]);
+  });
+
+  it('外层接管的 props 优先于内部配置', () => {
+    mount(UImageViewer, {
+      props: {
+        images,
+        open: true,
+        subComponents: {
+          carousel: {
+            props: { items: ['x.png'], index: 2, arrows: true, indicators: 'number' },
+          },
+        },
+      },
+      attachTo: document.body,
+    });
+    expect(dialog()?.querySelectorAll('.u-carousel__slide:not(.is-clone)')).toHaveLength(3);
+    expect(dialog()?.querySelector('.u-carousel__arrow')).toBeNull();
+    expect(dialog()?.querySelectorAll('.u-image-viewer__point')).toHaveLength(3);
+    expect(dialog()?.querySelector('.u-carousel__slide.is-active img')?.getAttribute('alt')).toBe(
+      'A',
+    );
+  });
+
+  it('关闭时内部轮播实例为空', () => {
+    const wrapper = mount(UImageViewer, { props: { images, open: false } });
+    const exposed = wrapper.vm as unknown as { subComponents: { carousel: unknown } };
+    expect(exposed.subComponents.carousel).toBeNull();
   });
 });

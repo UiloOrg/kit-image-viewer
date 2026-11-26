@@ -1,4 +1,21 @@
 <script lang="ts">
+import type { CarouselEmits, CarouselExpose, CarouselProps } from '@uilo/kit-carousel';
+import type { EventHandlers } from '@uilo/kit-sub-components';
+
+/** 内部轮播配置。 */
+export interface ImageViewerCarouselPart {
+  /** 轮播 props；`items`、`index`、`indicators`、`arrows` 由查看器接管。 */
+  props?: Partial<CarouselProps>;
+  /** 轮播事件。 */
+  events?: EventHandlers<CarouselEmits>;
+}
+
+/** 内部组件配置。 */
+export interface SubComponents {
+  /** 内部轮播。 */
+  carousel?: ImageViewerCarouselPart;
+}
+
 /** 查看器图片：地址或带替代文本的对象。
  * @en Viewer image: a URL or an object with alt text. */
 export type ViewerImage = string | { src: string; alt?: string };
@@ -43,6 +60,32 @@ export interface Props {
    * @en Whether clicking the backdrop closes the viewer.
    */
   closeOnBackdrop?: boolean;
+  /** 内部组件配置。
+   * @en Internal component configuration. */
+  subComponents?: SubComponents;
+}
+
+/** 图片查看器实例方法。
+ * @en ImageViewer exposed methods. */
+export interface Expose {
+  /** 根元素。
+   * @en Root element. */
+  root: HTMLElement | null;
+  /** 内部组件实例。
+   * @en Internal component instances. */
+  subComponents: { carousel: CarouselExpose | null };
+  /** 前进或后退指定步数。
+   * @en Move by the given number of slides. */
+  next: (step?: number) => void;
+  /** 上一张。
+   * @en Go to the previous slide. */
+  prev: () => void;
+  /** 跳到指定索引。
+   * @en Jump to a specific index. */
+  jump: (index: number) => void;
+  /** 关闭查看器。
+   * @en Close the viewer. */
+  close: () => void;
 }
 
 /** 图片查看器事件。
@@ -64,22 +107,28 @@ export interface Emits {
 </script>
 
 <script setup lang="ts">
+import { UCarousel } from '@uilo/kit-carousel';
 import { useUiloConfig } from '@uilo/kit-config';
 import { useScrollLock, useZIndex } from '@uilo/kit-overlay';
+import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
 import { useControllableState } from '@uilo/kit-use-controllable-state';
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
+
+import type { CarouselItem } from '@uilo/kit-carousel';
 
 const props = withDefaults(defineProps<Props>(), {
   zoom: true,
   rotate: true,
   indicators: 'point',
   closeOnBackdrop: true,
+  subComponents: () => ({}),
 });
 const emit = defineEmits<Emits>();
 
 const config = useUiloConfig();
 const labels = computed(() => config.value.locale.imageViewer);
 const dialogRef = ref<HTMLElement | null>(null);
+const carouselRef = ref<CarouselExpose | null>(null);
 const scale = ref(1);
 const rotation = ref(0);
 let previousFocus: HTMLElement | null = null;
@@ -113,7 +162,10 @@ const list = computed<{ src: string; alt?: string }[]>(() =>
     typeof image === 'string' ? { src: image } : { src: image.src, alt: image.alt },
   ),
 );
-const active = computed(() => list.value[current.value]);
+
+const itemSrc = (item: CarouselItem): string => (typeof item === 'string' ? item : item.src);
+const itemAlt = (item: CarouselItem): string | undefined =>
+  typeof item === 'string' ? undefined : item.alt;
 
 const normalizeIndex = (index: number): number => {
   if (list.value.length === 0) return 0;
@@ -122,9 +174,31 @@ const normalizeIndex = (index: number): number => {
 
 const go = (step: number): void => {
   if (list.value.length < 2) return;
-  setCurrent(normalizeIndex(current.value + step));
-  resetTransform();
+  carouselRef.value?.next(step);
 };
+
+const jumpTo = (index: number): void => {
+  carouselRef.value?.jump(index);
+};
+
+const onCarouselIndex = (index: number): void => {
+  setCurrent(normalizeIndex(index));
+};
+
+const carouselProps = computed<CarouselProps>(() =>
+  mergeSubProps(props.subComponents?.carousel?.props ?? {}, {
+    items: list.value,
+    index: current.value,
+    indicators: 'none',
+    arrows: false,
+  }),
+);
+
+const carouselEvents = computed(() =>
+  mergeSubEvents(props.subComponents?.carousel?.events, {
+    'update:index': (index: number) => onCarouselIndex(index),
+  }),
+);
 
 const resetTransform = (): void => {
   scale.value = 1;
@@ -145,11 +219,9 @@ const close = (): void => {
   setOpen(false);
 };
 
-const onBackdrop = (): void => {
-  if (suppressBackdrop) {
-    suppressBackdrop = false;
-    return;
-  }
+const onBackdrop = (event: MouseEvent): void => {
+  const target = event.target as Element | null;
+  if (target?.closest?.('.u-image-viewer__img, button')) return;
   if (props.closeOnBackdrop) close();
 };
 
@@ -166,11 +238,8 @@ const onWheel = (event: WheelEvent): void => {
   zoomBy(event.deltaY > 0 ? -0.25 : 0.25);
 };
 
-const SWIPE_THRESHOLD = 48;
 const pointers = new Map<number, { x: number; y: number }>();
-let swipeStart: { x: number; y: number; id: number } | null = null;
 let pinchStart: { distance: number; scale: number } | null = null;
-let suppressBackdrop = false;
 
 const pointerDistance = (): number => {
   const [first, second] = [...pointers.values()];
@@ -179,18 +248,10 @@ const pointerDistance = (): number => {
 };
 
 const onPointerDown = (event: PointerEvent): void => {
-  if (pointers.size === 1) suppressBackdrop = false;
   pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-  if (pointers.size > 1) {
-    swipeStart = null;
-    if (props.zoom && pointers.size === 2) {
-      pinchStart = { distance: pointerDistance(), scale: scale.value };
-    }
-    return;
+  if (pointers.size === 2 && props.zoom) {
+    pinchStart = { distance: pointerDistance(), scale: scale.value };
   }
-  if (list.value.length < 2) return;
-  if ((event.target as Element | null)?.closest?.('button')) return;
-  swipeStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
 };
 
 const onPointerMove = (event: PointerEvent): void => {
@@ -201,29 +262,16 @@ const onPointerMove = (event: PointerEvent): void => {
   if (pinchStart.distance <= 0 || distance <= 0) return;
   const next = pinchStart.scale * (distance / pinchStart.distance);
   scale.value = Math.min(3, Math.max(0.5, Number(next.toFixed(2))));
-  suppressBackdrop = true;
 };
 
 const onPointerUp = (event: PointerEvent): void => {
   pointers.delete(event.pointerId);
-  if (pinchStart) {
-    if (pointers.size < 2) pinchStart = null;
-    swipeStart = null;
-    return;
-  }
-  if (!swipeStart || event.pointerId !== swipeStart.id) return;
-  const dx = event.clientX - swipeStart.x;
-  const dy = event.clientY - swipeStart.y;
-  swipeStart = null;
-  if (Math.abs(dx) < SWIPE_THRESHOLD || Math.abs(dx) <= Math.abs(dy)) return;
-  suppressBackdrop = true;
-  go(dx < 0 ? 1 : -1);
+  if (pointers.size < 2) pinchStart = null;
 };
 
 const onPointerCancel = (event: PointerEvent): void => {
   pointers.delete(event.pointerId);
   if (pointers.size < 2) pinchStart = null;
-  swipeStart = null;
 };
 
 watch(openState, (open) => {
@@ -234,20 +282,29 @@ watch(openState, (open) => {
   } else {
     pointers.clear();
     pinchStart = null;
-    swipeStart = null;
     previousFocus?.focus();
     previousFocus = null;
   }
 });
 
-watch(
-  () => props.index,
-  () => resetTransform(),
-);
+watch(current, () => resetTransform());
 
 onBeforeUnmount(() => {
   previousFocus?.focus();
   previousFocus = null;
+});
+
+defineExpose({
+  get root(): HTMLElement | null {
+    return dialogRef.value;
+  },
+  get subComponents() {
+    return { carousel: carouselRef.value };
+  },
+  next: (step = 1) => go(step),
+  prev: () => go(-1),
+  jump: jumpTo,
+  close: () => setOpen(false),
 });
 </script>
 
@@ -263,7 +320,7 @@ onBeforeUnmount(() => {
       :aria-label="labels.close"
       tabindex="-1"
       @keydown="onKeydown"
-      @click.self="onBackdrop"
+      @click="onBackdrop"
       @pointerdown="onPointerDown"
       @pointermove="onPointerMove"
       @pointerup="onPointerUp"
@@ -283,15 +340,25 @@ onBeforeUnmount(() => {
       >
         ‹
       </button>
-      <img
-        v-if="active"
-        class="u-image-viewer__img"
-        :src="active.src"
-        :alt="active.alt"
-        draggable="false"
-        :style="{ transform: `scale(${scale}) rotate(${rotation}deg)` }"
-        @wheel.prevent="onWheel"
-      />
+      <UCarousel
+        ref="carouselRef"
+        class="u-image-viewer__carousel"
+        v-bind="carouselProps"
+        v-on="carouselEvents"
+      >
+        <template #item="{ item, active }">
+          <div class="u-image-viewer__stage">
+            <img
+              class="u-image-viewer__img"
+              :src="itemSrc(item)"
+              :alt="itemAlt(item)"
+              draggable="false"
+              :style="active ? { transform: `scale(${scale}) rotate(${rotation}deg)` } : undefined"
+              @wheel.prevent="onWheel"
+            />
+          </div>
+        </template>
+      </UCarousel>
       <button
         v-if="list.length > 1"
         type="button"
@@ -301,7 +368,7 @@ onBeforeUnmount(() => {
       >
         ›
       </button>
-      <div class="u-image-viewer__toolbar">
+      <div v-if="zoom || rotate" class="u-image-viewer__toolbar">
         <button
           v-if="zoom"
           type="button"
@@ -334,8 +401,8 @@ onBeforeUnmount(() => {
         </button>
         <button type="button" :aria-label="labels.reset" @click="resetTransform">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M4 12a8 8 0 1 0 2.34-5.66" />
-            <path d="M4 4v6h6" />
+            <path d="M9 14 4 9l5-5" />
+            <path d="M4 9h10a6 6 0 0 1 0 12h-3" />
           </svg>
         </button>
       </div>
@@ -349,7 +416,7 @@ onBeforeUnmount(() => {
             :key="image.src"
             class="u-image-viewer__point"
             :class="{ 'is-active': itemIndex === current }"
-            @click="setCurrent(itemIndex)"
+            @click="jumpTo(itemIndex)"
           />
         </template>
       </div>
@@ -367,18 +434,39 @@ onBeforeUnmount(() => {
   justify-content: center;
   touch-action: none;
   overscroll-behavior: none;
-  background: rgb(0 0 0 / 88%);
+  background: var(--uilo-color-media-backdrop);
 }
 
 .u-image-viewer:focus {
   outline: none;
 }
 
+.u-image-viewer__carousel {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border-radius: 0;
+  touch-action: none;
+}
+
+.u-image-viewer__carousel :deep(.u-carousel__viewport),
+.u-image-viewer__carousel :deep(.u-carousel__slide) {
+  height: 100%;
+}
+
+.u-image-viewer__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
 .u-image-viewer__img {
-  max-width: min(92vw, 1280px);
+  max-width: min(92vw, var(--uilo-media-image-max-width));
   max-height: 86vh;
   object-fit: contain;
-  transition: transform 200ms ease;
+  transition: transform var(--uilo-duration-normal) var(--uilo-ease-out);
 }
 
 .u-image-viewer__close,
@@ -388,15 +476,15 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: var(--uilo-control-height-touch);
+  height: var(--uilo-control-height-touch);
   padding: 0;
-  color: var(--uilo-color-text-inverse);
+  color: var(--uilo-color-media-fg);
   font-size: var(--uilo-font-size-24);
   line-height: var(--uilo-line-height-none);
   cursor: pointer;
-  background: rgb(0 0 0 / 45%);
-  border: 1px solid rgb(255 255 255 / 28%);
+  background: var(--uilo-color-media-control-bg);
+  border: 1px solid var(--uilo-color-media-control-border);
   border-radius: var(--uilo-radius-full);
   box-shadow: var(--uilo-shadow-md);
   transition:
@@ -406,14 +494,14 @@ onBeforeUnmount(() => {
 
 .u-image-viewer__close:hover,
 .u-image-viewer__nav:hover {
-  background: rgb(0 0 0 / 68%);
-  border-color: rgb(255 255 255 / 45%);
+  background: var(--uilo-color-media-control-bg-hover);
+  border-color: var(--uilo-color-media-control-border-hover);
 }
 
 .u-image-viewer__close:focus-visible,
 .u-image-viewer__nav:focus-visible,
 .u-image-viewer__toolbar button:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-text-inverse);
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-media-fg);
   outline-offset: var(--uilo-focus-ring-offset);
 }
 
@@ -423,8 +511,8 @@ onBeforeUnmount(() => {
 }
 
 .u-image-viewer__close svg {
-  width: 20px;
-  height: 20px;
+  width: var(--uilo-icon-size-20);
+  height: var(--uilo-icon-size-20);
 }
 
 .u-image-viewer__close path {
@@ -454,8 +542,8 @@ onBeforeUnmount(() => {
   display: flex;
   gap: var(--uilo-space-1);
   padding: var(--uilo-space-1);
-  background: rgb(0 0 0 / 45%);
-  border: 1px solid rgb(255 255 255 / 20%);
+  background: var(--uilo-color-media-toolbar-bg);
+  border: 1px solid var(--uilo-color-media-control-border);
   border-radius: var(--uilo-radius-full);
   box-shadow: var(--uilo-shadow-md);
   transform: translateX(-50%);
@@ -466,10 +554,10 @@ onBeforeUnmount(() => {
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: var(--uilo-media-control-size);
+  height: var(--uilo-media-control-size);
   padding: 0;
-  color: var(--uilo-color-text-inverse);
+  color: var(--uilo-color-media-fg);
   cursor: pointer;
   background: transparent;
   border: 0;
@@ -478,7 +566,7 @@ onBeforeUnmount(() => {
 }
 
 .u-image-viewer__toolbar button:hover {
-  background: rgb(255 255 255 / 16%);
+  background: var(--uilo-color-media-control-bg);
 }
 
 .u-image-viewer__toolbar button:disabled {
@@ -488,8 +576,8 @@ onBeforeUnmount(() => {
 }
 
 .u-image-viewer__toolbar svg {
-  width: 20px;
-  height: 20px;
+  width: var(--uilo-icon-size-20);
+  height: var(--uilo-icon-size-20);
 }
 
 .u-image-viewer__toolbar path,
@@ -505,21 +593,21 @@ onBeforeUnmount(() => {
   bottom: var(--uilo-space-2);
   display: flex;
   gap: var(--uilo-space-1);
-  color: var(--uilo-color-text-inverse);
+  color: var(--uilo-color-media-fg);
   font-family: var(--uilo-font-sans);
   font-size: var(--uilo-font-size-12);
 }
 
 .u-image-viewer__point {
-  width: 6px;
-  height: 6px;
+  width: var(--uilo-media-dot-size);
+  height: var(--uilo-media-dot-size);
   cursor: pointer;
-  background: rgb(255 255 255 / 40%);
+  background: var(--uilo-color-media-fg-muted);
   border-radius: var(--uilo-radius-full);
 }
 
 .u-image-viewer__point.is-active {
-  background: #fff;
+  background: var(--uilo-color-media-fg);
 }
 
 @media (width <= 480px) {
@@ -536,8 +624,8 @@ onBeforeUnmount(() => {
   }
 
   .u-image-viewer__toolbar button {
-    width: 36px;
-    height: 36px;
+    width: var(--uilo-media-control-size-sm);
+    height: var(--uilo-media-control-size-sm);
   }
 }
 

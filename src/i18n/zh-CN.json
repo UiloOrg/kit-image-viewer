@@ -1,5 +1,7 @@
 {
   "meta.title": "图片查看器",
   "meta.description": "全屏图片查看：双指/滚轮缩放、旋转、触摸滑动与方向键切换、点/数字指示器、Esc 关闭与焦点恢复，支持减少动画偏好。",
-  "examples.BasicDemo": "基础查看器"
+  "examples.BasicDemo": "基础查看器",
+  "examples.NumberDemo": "数字指示器与事件",
+  "examples.OptionsDemo": "只读与关闭控制"
 }
