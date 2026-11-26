@@ -146,6 +146,10 @@ const close = (): void => {
 };
 
 const onBackdrop = (): void => {
+  if (suppressBackdrop) {
+    suppressBackdrop = false;
+    return;
+  }
   if (props.closeOnBackdrop) close();
 };
 
@@ -162,12 +166,75 @@ const onWheel = (event: WheelEvent): void => {
   zoomBy(event.deltaY > 0 ? -0.25 : 0.25);
 };
 
+const SWIPE_THRESHOLD = 48;
+const pointers = new Map<number, { x: number; y: number }>();
+let swipeStart: { x: number; y: number; id: number } | null = null;
+let pinchStart: { distance: number; scale: number } | null = null;
+let suppressBackdrop = false;
+
+const pointerDistance = (): number => {
+  const [first, second] = [...pointers.values()];
+  if (!first || !second) return 0;
+  return Math.hypot(first.x - second.x, first.y - second.y);
+};
+
+const onPointerDown = (event: PointerEvent): void => {
+  if (pointers.size === 1) suppressBackdrop = false;
+  pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+  if (pointers.size > 1) {
+    swipeStart = null;
+    if (props.zoom && pointers.size === 2) {
+      pinchStart = { distance: pointerDistance(), scale: scale.value };
+    }
+    return;
+  }
+  if (list.value.length < 2) return;
+  if ((event.target as Element | null)?.closest?.('button')) return;
+  swipeStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+};
+
+const onPointerMove = (event: PointerEvent): void => {
+  if (!pointers.has(event.pointerId)) return;
+  pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+  if (!pinchStart || pointers.size < 2 || !props.zoom) return;
+  const distance = pointerDistance();
+  if (pinchStart.distance <= 0 || distance <= 0) return;
+  const next = pinchStart.scale * (distance / pinchStart.distance);
+  scale.value = Math.min(3, Math.max(0.5, Number(next.toFixed(2))));
+  suppressBackdrop = true;
+};
+
+const onPointerUp = (event: PointerEvent): void => {
+  pointers.delete(event.pointerId);
+  if (pinchStart) {
+    if (pointers.size < 2) pinchStart = null;
+    swipeStart = null;
+    return;
+  }
+  if (!swipeStart || event.pointerId !== swipeStart.id) return;
+  const dx = event.clientX - swipeStart.x;
+  const dy = event.clientY - swipeStart.y;
+  swipeStart = null;
+  if (Math.abs(dx) < SWIPE_THRESHOLD || Math.abs(dx) <= Math.abs(dy)) return;
+  suppressBackdrop = true;
+  go(dx < 0 ? 1 : -1);
+};
+
+const onPointerCancel = (event: PointerEvent): void => {
+  pointers.delete(event.pointerId);
+  if (pointers.size < 2) pinchStart = null;
+  swipeStart = null;
+};
+
 watch(openState, (open) => {
   if (open) {
     previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     resetTransform();
     void nextTick(() => dialogRef.value?.focus());
   } else {
+    pointers.clear();
+    pinchStart = null;
+    swipeStart = null;
     previousFocus?.focus();
     previousFocus = null;
   }
@@ -197,9 +264,15 @@ onBeforeUnmount(() => {
       tabindex="-1"
       @keydown="onKeydown"
       @click.self="onBackdrop"
+      @pointerdown="onPointerDown"
+      @pointermove="onPointerMove"
+      @pointerup="onPointerUp"
+      @pointercancel="onPointerCancel"
     >
       <button type="button" class="u-image-viewer__close" :aria-label="labels.close" @click="close">
-        ×
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
       </button>
       <button
         v-if="list.length > 1"
@@ -215,6 +288,7 @@ onBeforeUnmount(() => {
         class="u-image-viewer__img"
         :src="active.src"
         :alt="active.alt"
+        draggable="false"
         :style="{ transform: `scale(${scale}) rotate(${rotation}deg)` }"
         @wheel.prevent="onWheel"
       />
@@ -228,14 +302,42 @@ onBeforeUnmount(() => {
         ›
       </button>
       <div class="u-image-viewer__toolbar">
-        <button v-if="zoom" type="button" :aria-label="labels.zoomIn" @click="zoomBy(0.25)">
-          +
+        <button
+          v-if="zoom"
+          type="button"
+          :aria-label="labels.zoomIn"
+          :disabled="scale >= 3"
+          @click="zoomBy(0.25)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M11 8v6M8 11h6M20 20l-3.6-3.6" />
+          </svg>
         </button>
-        <button v-if="zoom" type="button" :aria-label="labels.zoomOut" @click="zoomBy(-0.25)">
-          −
+        <button
+          v-if="zoom"
+          type="button"
+          :aria-label="labels.zoomOut"
+          :disabled="scale <= 0.5"
+          @click="zoomBy(-0.25)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M8 11h6M20 20l-3.6-3.6" />
+          </svg>
         </button>
-        <button v-if="rotate" type="button" :aria-label="labels.rotate" @click="rotateBy">⟳</button>
-        <button type="button" :aria-label="labels.reset" @click="resetTransform">↺</button>
+        <button v-if="rotate" type="button" :aria-label="labels.rotate" @click="rotateBy">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20 12a8 8 0 1 1-2.34-5.66" />
+            <path d="M20 4v6h-6" />
+          </svg>
+        </button>
+        <button type="button" :aria-label="labels.reset" @click="resetTransform">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 12a8 8 0 1 0 2.34-5.66" />
+            <path d="M4 4v6h6" />
+          </svg>
+        </button>
       </div>
       <div v-if="indicators !== 'none' && list.length > 1" class="u-image-viewer__indicators">
         <template v-if="indicators === 'number'">
@@ -263,6 +365,8 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: center;
+  touch-action: none;
+  overscroll-behavior: none;
   background: rgb(0 0 0 / 88%);
 }
 
@@ -280,18 +384,54 @@ onBeforeUnmount(() => {
 .u-image-viewer__close,
 .u-image-viewer__nav {
   position: absolute;
-  padding: var(--uilo-space-2);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   color: var(--uilo-color-text-inverse);
   font-size: var(--uilo-font-size-24);
+  line-height: var(--uilo-line-height-none);
   cursor: pointer;
-  background: rgb(255 255 255 / 12%);
-  border: 0;
+  background: rgb(0 0 0 / 45%);
+  border: 1px solid rgb(255 255 255 / 28%);
   border-radius: var(--uilo-radius-full);
+  box-shadow: var(--uilo-shadow-md);
+  transition:
+    background var(--uilo-duration-fast) var(--uilo-ease-out),
+    border-color var(--uilo-duration-fast) var(--uilo-ease-out);
+}
+
+.u-image-viewer__close:hover,
+.u-image-viewer__nav:hover {
+  background: rgb(0 0 0 / 68%);
+  border-color: rgb(255 255 255 / 45%);
+}
+
+.u-image-viewer__close:focus-visible,
+.u-image-viewer__nav:focus-visible,
+.u-image-viewer__toolbar button:focus-visible {
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-text-inverse);
+  outline-offset: var(--uilo-focus-ring-offset);
 }
 
 .u-image-viewer__close {
-  top: var(--uilo-space-4);
-  right: var(--uilo-space-4);
+  top: max(var(--uilo-space-4), env(safe-area-inset-top));
+  right: max(var(--uilo-space-4), env(safe-area-inset-right));
+}
+
+.u-image-viewer__close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.u-image-viewer__close path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 2;
 }
 
 .u-image-viewer__nav {
@@ -312,18 +452,52 @@ onBeforeUnmount(() => {
   bottom: var(--uilo-space-6);
   left: 50%;
   display: flex;
-  gap: var(--uilo-space-2);
+  gap: var(--uilo-space-1);
+  padding: var(--uilo-space-1);
+  background: rgb(0 0 0 / 45%);
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: var(--uilo-radius-full);
+  box-shadow: var(--uilo-shadow-md);
   transform: translateX(-50%);
 }
 
 .u-image-viewer__toolbar button {
-  padding: var(--uilo-space-1) var(--uilo-space-3);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   color: var(--uilo-color-text-inverse);
-  font-size: var(--uilo-font-size-16);
   cursor: pointer;
-  background: rgb(255 255 255 / 12%);
+  background: transparent;
   border: 0;
-  border-radius: var(--uilo-radius-md);
+  border-radius: var(--uilo-radius-full);
+  transition: background var(--uilo-duration-fast) var(--uilo-ease-out);
+}
+
+.u-image-viewer__toolbar button:hover {
+  background: rgb(255 255 255 / 16%);
+}
+
+.u-image-viewer__toolbar button:disabled {
+  cursor: default;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.u-image-viewer__toolbar svg {
+  width: 20px;
+  height: 20px;
+}
+
+.u-image-viewer__toolbar path,
+.u-image-viewer__toolbar circle {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 2;
 }
 
 .u-image-viewer__indicators {
@@ -356,10 +530,22 @@ onBeforeUnmount(() => {
   .u-image-viewer__nav {
     display: none;
   }
+
+  .u-image-viewer__toolbar {
+    bottom: var(--uilo-space-4);
+  }
+
+  .u-image-viewer__toolbar button {
+    width: 36px;
+    height: 36px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .u-image-viewer__img {
+  .u-image-viewer__img,
+  .u-image-viewer__close,
+  .u-image-viewer__nav,
+  .u-image-viewer__toolbar button {
     transition: none;
   }
 }

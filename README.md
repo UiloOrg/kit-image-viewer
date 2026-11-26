@@ -4,7 +4,7 @@ English | [简体中文](https://github.com/UiloOrg/kit-image-viewer/blob/main/R
 
 > Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
 
-Full-screen image viewer with zoom, rotate, navigation, point/number indicators, Esc/arrow/wheel keys and focus restore.
+Fullscreen image viewer with pinch and wheel zoom, rotate, swipe and keyboard navigation, dot/number indicators, Escape close and focus restore.
 
 - Category：Overlay
 - Since：0.1.0

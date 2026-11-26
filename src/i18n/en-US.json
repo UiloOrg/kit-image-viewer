@@ -1,6 +1,6 @@
 {
   "meta.title": "Image viewer",
-  "meta.description": "Full-screen image viewer with zoom, rotate, navigation, point/number indicators, Esc/arrow/wheel keys and focus restore.",
+  "meta.description": "Fullscreen image viewer with pinch and wheel zoom, rotate, swipe and keyboard navigation, dot/number indicators, Escape close and focus restore.",
   "props.images": "Image list.",
   "props.index": "Current index.",
   "props.open": "Whether the viewer is open.",
