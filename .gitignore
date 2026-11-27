@@ -11,3 +11,6 @@ coverage/
 tests/artifacts/
 docs/.vitepress/cache/
 docs/.vitepress/dist/
+
+# 本地 npm 配置只放用户级 ~/.npmrc
+.npmrc

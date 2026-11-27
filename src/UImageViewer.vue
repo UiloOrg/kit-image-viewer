@@ -2,17 +2,32 @@
 import type { CarouselEmits, CarouselExpose, CarouselProps } from '@uilo/kit-carousel';
 import type { EventHandlers } from '@uilo/kit-sub-components';
 
-/** 内部轮播配置。 */
+/**
+ * 内部轮播配置。
+ * @en Internal carousel configuration.
+ */
 export interface ImageViewerCarouselPart {
-  /** 轮播 props；`items`、`index`、`indicators`、`arrows` 由查看器接管。 */
+  /**
+   * 轮播 props；`items`、`index`、`indicators`、`arrows` 由查看器接管。
+   * @en Carousel props; `items`, `index`, `indicators`, and `arrows` are controlled by the viewer.
+   */
   props?: Partial<CarouselProps>;
-  /** 轮播事件。 */
+  /**
+   * 轮播事件。
+   * @en Carousel events.
+   */
   events?: EventHandlers<CarouselEmits>;
 }
 
-/** 内部组件配置。 */
+/**
+ * 内部组件配置。
+ * @en Internal component configuration.
+ */
 export interface SubComponents {
-  /** 内部轮播。 */
+  /**
+   * 内部轮播。
+   * @en Internal carousel.
+   */
   carousel?: ImageViewerCarouselPart;
 }
 

@@ -27,7 +27,7 @@
     "test:coverage": "vitest run --coverage --coverage.reportsDirectory=coverage --coverage.reporter=json-summary --coverage.reporter=text",
     "format:check": "prettier --check .",
     "prepare": "simple-git-hooks",
-    "test:rules": "uilo-rules check",
+    "test:rules": "uilo-rules validate && uilo-rules check-rules && uilo-rules index --check && uilo-rules check",
     "ci": "uilo-ci",
     "dev": "vite build --watch",
     "test:watch": "vitest",
@@ -74,7 +74,6 @@
     "url": "https://github.com/UiloOrg/kit-image-viewer.git"
   },
   "publishConfig": {
-    "registry": "http://localhost:4873",
     "access": "restricted"
   },
   "dependencies": {

@@ -9,6 +9,7 @@ Fullscreen image viewer with pinch and wheel zoom, rotate, swipe and keyboard na
 - Category：Overlay
 - Since：0.1.0
 - Repository：[UiloOrg/kit-image-viewer](https://github.com/UiloOrg/kit-image-viewer)
+- Documentation：[uilo.dev/components/image-viewer](https://uilo.dev/components/image-viewer)
 
 ## Install
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-image-viewer
 ```
 
 ## Usage
+
+```ts
+import { UImageViewer } from '@uilo/kit-image-viewer';
+```
+
+## Examples
+
+### Basic viewer
 
 ```vue
 <script setup lang="ts">
@@ -129,11 +138,179 @@ const show = (value: number): void => {
 </style>
 ```
 
-## Examples
+### Number indicators and events
 
-- `BasicDemo.en-US.vue`: Basic viewer
-- `NumberDemo.en-US.vue`: Number indicators and events
-- `OptionsDemo.en-US.vue`: Read-only and close control
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { UImageViewer } from '@uilo/kit-image-viewer';
+
+const cover = (from: string, to: string, label: string): string =>
+  `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640">` +
+      `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">` +
+      `<stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/>` +
+      `</linearGradient></defs>` +
+      `<rect width="960" height="640" fill="url(#g)"/>` +
+      `<text x="72" y="556" fill="rgba(255,255,255,0.9)" font-family="system-ui,sans-serif" font-size="120" font-weight="700">${label}</text>` +
+      `</svg>`,
+  )}`;
+
+const images = [
+  { src: cover('#0EA5E9', '#22C55E', '01'), alt: 'Lake cover' },
+  { src: cover('#F43F5E', '#F59E0B', '02'), alt: 'Coral cover' },
+  { src: cover('#6366F1', '#8B5CF6', '03'), alt: 'Indigo cover' },
+];
+const open = ref(false);
+const current = ref(1);
+const closed = ref(false);
+
+const onChange = (index: number): void => {
+  current.value = index + 1;
+  closed.value = false;
+};
+
+const onClose = (): void => {
+  closed.value = true;
+};
+</script>
+
+<template>
+  <div class="viewer-number">
+    <div class="viewer-number__bar">
+      <UButton @click="open = true">Open viewer</UButton>
+      <span class="viewer-number__status">
+        Image {{ current }} / {{ images.length }}
+        <template v-if="closed">· closed</template>
+      </span>
+    </div>
+    <UImageViewer
+      v-model:open="open"
+      :images="images"
+      indicators="number"
+      @change="onChange"
+      @close="onClose"
+    />
+  </div>
+</template>
+
+<style scoped>
+.viewer-number {
+  display: grid;
+  gap: var(--uilo-space-2);
+}
+
+.viewer-number__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-3);
+}
+
+.viewer-number__status {
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+}
+</style>
+```
+
+### Read-only and close control
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { UImageViewer } from '@uilo/kit-image-viewer';
+
+const cover = (from: string, to: string, label: string): string =>
+  `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640">` +
+      `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">` +
+      `<stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/>` +
+      `</linearGradient></defs>` +
+      `<rect width="960" height="640" fill="url(#g)"/>` +
+      `<text x="72" y="556" fill="rgba(255,255,255,0.9)" font-family="system-ui,sans-serif" font-size="120" font-weight="700">${label}</text>` +
+      `</svg>`,
+  )}`;
+
+const single = { src: cover('#111827', '#4F7CFF', '01'), alt: 'Single cover' };
+const images = [
+  { src: cover('#0EA5E9', '#22C55E', '01'), alt: 'Lake cover' },
+  { src: cover('#F43F5E', '#F59E0B', '02'), alt: 'Coral cover' },
+];
+const singleOpen = ref(false);
+const lockedOpen = ref(false);
+const backdropOpen = ref(false);
+</script>
+
+<template>
+  <div class="example-stack">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Single image</h3>
+      <UButton @click="singleOpen = true">View image</UButton>
+      <UImageViewer
+        v-model:open="singleOpen"
+        :images="[single]"
+        :zoom="false"
+        :rotate="false"
+        indicators="none"
+      />
+      <p class="demo-note">No navigation or indicators; zoom and rotate are disabled.</p>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">Backdrop stays open by default</h3>
+      <UButton @click="lockedOpen = true">Open viewer</UButton>
+      <UImageViewer v-model:open="lockedOpen" :images="images" indicators="point" />
+      <p class="demo-note">Default behavior: clicking the backdrop keeps it open.</p>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">Close on backdrop</h3>
+      <UButton @click="backdropOpen = true">Open viewer</UButton>
+      <UImageViewer
+        v-model:open="backdropOpen"
+        :images="images"
+        :close-on-backdrop="true"
+        indicators="point"
+      />
+      <p class="demo-note">Set close-on-backdrop to close when clicking the backdrop.</p>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.example-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--uilo-space-6);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.demo-note {
+  margin: 0;
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
 
 ## API
 
@@ -190,17 +367,17 @@ Indicator type.
 
 #### `SubComponents`
 
-内部组件配置。
+Internal component configuration.
 
-| Field       | Type                      | Default | Description |
-| ----------- | ------------------------- | ------- | ----------- |
-| `carousel?` | `ImageViewerCarouselPart` | `—`     | 内部轮播。  |
+| Field       | Type                      | Default | Description        |
+| ----------- | ------------------------- | ------- | ------------------ |
+| `carousel?` | `ImageViewerCarouselPart` | `—`     | Internal carousel. |
 
 #### `ImageViewerCarouselPart`
 
-内部轮播配置。
+Internal carousel configuration.
 
-| Field     | Type                           | Default | Description                                                         |
-| --------- | ------------------------------ | ------- | ------------------------------------------------------------------- |
-| `props?`  | `Partial<CarouselProps>`       | `—`     | 轮播 props；`items`、`index`、`indicators`、`arrows` 由查看器接管。 |
-| `events?` | `EventHandlers<CarouselEmits>` | `—`     | 轮播事件。                                                          |
+| Field     | Type                           | Default | Description                                                                                |
+| --------- | ------------------------------ | ------- | ------------------------------------------------------------------------------------------ |
+| `props?`  | `Partial<CarouselProps>`       | `—`     | Carousel props; `items`, `index`, `indicators`, and `arrows` are controlled by the viewer. |
+| `events?` | `EventHandlers<CarouselEmits>` | `—`     | Carousel events.                                                                           |
