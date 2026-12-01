@@ -75,6 +75,48 @@ export interface Props {
    * @en Whether clicking the backdrop closes the viewer.
    */
   closeOnBackdrop?: boolean;
+  /**
+   * 内联渲染在文档流中，用于文档或嵌入式预览。
+   * @default false
+   * @en Render inline in the document flow for docs or embedded previews.
+   */
+  inline?: boolean;
+  /**
+   * 是否允许 Esc 关闭。
+   * @default true
+   * @en Whether Escape closes the viewer.
+   */
+  closeOnEscape?: boolean;
+  /**
+   * 是否允许滚轮缩放。
+   * @default true
+   * @en Whether the mouse wheel zooms the image.
+   */
+  wheel?: boolean;
+  /**
+   * 模态模式下是否将焦点限制在查看器内。
+   * @default true
+   * @en Whether to trap focus inside the modal viewer.
+   */
+  focusTrap?: boolean;
+  /**
+   * 最小缩放比例。
+   * @default 0.5
+   * @en Minimum zoom scale.
+   */
+  minScale?: number;
+  /**
+   * 最大缩放比例。
+   * @default 3
+   * @en Maximum zoom scale.
+   */
+  maxScale?: number;
+  /**
+   * 每次缩放步长。
+   * @default 0.25
+   * @en Zoom step per action.
+   */
+  zoomStep?: number;
   /** 内部组件配置。
    * @en Internal component configuration. */
   subComponents?: SubComponents;
@@ -136,6 +178,13 @@ const props = withDefaults(defineProps<Props>(), {
   rotate: true,
   indicators: 'point',
   closeOnBackdrop: false,
+  inline: false,
+  closeOnEscape: true,
+  wheel: true,
+  focusTrap: true,
+  minScale: 0.5,
+  maxScale: 3,
+  zoomStep: 0.25,
   subComponents: () => ({}),
 });
 const emit = defineEmits<Emits>();
@@ -168,10 +217,10 @@ const { state: openState, setState: setOpen } = useControllableState<boolean>({
   },
 });
 
-useScrollLock(computed(() => openState.value));
+useScrollLock(computed(() => openState.value && !props.inline));
 const zIndex = useZIndex(
   'modal',
-  computed(() => openState.value),
+  computed(() => !props.inline && openState.value),
 );
 
 const list = computed<{ src: string; alt?: string }[]>(() =>
@@ -228,9 +277,12 @@ const resetTransform = (): void => {
   panMoved = false;
 };
 
-const zoomBy = (step: number): void => {
+const zoomBy = (step = props.zoomStep): void => {
   if (!props.zoom) return;
-  scale.value = Math.min(3, Math.max(0.5, Number((scale.value + step).toFixed(2))));
+  scale.value = Math.min(
+    props.maxScale,
+    Math.max(props.minScale, Number((scale.value + step).toFixed(2))),
+  );
   if (scale.value <= 1) offset.value = { x: 0, y: 0 };
 };
 
@@ -255,17 +307,42 @@ const onBackdrop = (event: MouseEvent): void => {
   if (props.closeOnBackdrop) close();
 };
 
+const focusables = (): HTMLElement[] =>
+  Array.from(
+    dialogRef.value?.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ) ?? [],
+  );
+
+const trapTab = (event: KeyboardEvent): void => {
+  if (props.inline || !props.focusTrap || event.key !== 'Tab') return;
+  const items = focusables();
+  if (items.length === 0) return;
+  const first = items[0];
+  const last = items.at(-1);
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last?.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first?.focus();
+  }
+};
+
 const onKeydown = (event: KeyboardEvent): void => {
   event.stopPropagation();
-  if (event.key === 'Escape') close();
+  trapTab(event);
+  if (event.key === 'Escape' && props.closeOnEscape) close();
   else if (event.key === 'ArrowLeft') go(-1);
   else if (event.key === 'ArrowRight') go(1);
-  else if (event.key === '+' || event.key === '=') zoomBy(0.25);
-  else if (event.key === '-') zoomBy(-0.25);
+  else if (event.key === '+' || event.key === '=') zoomBy(props.zoomStep);
+  else if (event.key === '-') zoomBy(-props.zoomStep);
 };
 
 const onWheel = (event: WheelEvent): void => {
-  zoomBy(event.deltaY > 0 ? -0.25 : 0.25);
+  if (!props.wheel) return;
+  event.preventDefault();
+  zoomBy(event.deltaY > 0 ? -props.zoomStep : props.zoomStep);
 };
 
 const pointers = new Map<number, { x: number; y: number }>();
@@ -322,7 +399,7 @@ const updatePinch = (): void => {
   const distance = pointerDistance();
   if (pinchStart.distance <= 0 || distance <= 0) return;
   const next = pinchStart.scale * (distance / pinchStart.distance);
-  scale.value = Math.min(3, Math.max(0.5, Number(next.toFixed(2))));
+  scale.value = Math.min(props.maxScale, Math.max(props.minScale, Number(next.toFixed(2))));
   if (scale.value <= 1) offset.value = { x: 0, y: 0 };
 };
 
@@ -354,18 +431,27 @@ const endPointer = (event: PointerEvent): void => {
 const onPointerUp = endPointer;
 const onPointerCancel = endPointer;
 
-watch(openState, (open) => {
-  if (open) {
-    previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    resetTransform();
-    void nextTick(() => dialogRef.value?.focus());
-  } else {
-    pointers.clear();
-    pinchStart = null;
-    previousFocus?.focus();
-    previousFocus = null;
-  }
-});
+watch(
+  openState,
+  (open) => {
+    if (props.inline) return;
+    if (open) {
+      previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      resetTransform();
+      void nextTick(() =>
+        (
+          dialogRef.value?.querySelector<HTMLElement>('button:not([disabled])') ?? dialogRef.value
+        )?.focus(),
+      );
+    } else {
+      pointers.clear();
+      pinchStart = null;
+      previousFocus?.focus();
+      previousFocus = null;
+    }
+  },
+  { immediate: true },
+);
 
 watch(current, () => resetTransform());
 
@@ -389,17 +475,17 @@ defineExpose({
 </script>
 
 <template>
-  <Teleport to="body">
+  <Teleport to="body" :disabled="inline">
     <div
-      v-if="openState"
+      v-if="openState || inline"
       ref="dialogRef"
       class="u-image-viewer"
-      :class="{ 'is-zoomed': scale > 1, 'is-panning': panning }"
-      :style="zIndex === undefined ? undefined : { zIndex }"
-      role="dialog"
-      aria-modal="true"
-      :aria-label="labels.close"
-      tabindex="-1"
+      :class="{ 'is-zoomed': scale > 1, 'is-panning': panning, 'is-inline': inline }"
+      :style="inline || zIndex === undefined ? undefined : { zIndex }"
+      :role="inline ? undefined : 'dialog'"
+      :aria-modal="inline ? undefined : 'true'"
+      :aria-label="inline ? undefined : labels.close"
+      :tabindex="inline ? undefined : -1"
       @keydown="onKeydown"
       @click="onBackdrop"
       @pointerdown="onPointerDown"
@@ -407,7 +493,13 @@ defineExpose({
       @pointerup="onPointerUp"
       @pointercancel="onPointerCancel"
     >
-      <button type="button" class="u-image-viewer__close" :aria-label="labels.close" @click="close">
+      <button
+        v-if="!inline"
+        type="button"
+        class="u-image-viewer__close"
+        :aria-label="labels.close"
+        @click="close"
+      >
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M6 6l12 12M18 6L6 18" />
         </svg>
@@ -441,7 +533,7 @@ defineExpose({
                     }
                   : undefined
               "
-              @wheel.prevent="onWheel"
+              @wheel="onWheel"
             />
           </div>
         </template>
@@ -460,8 +552,8 @@ defineExpose({
           v-if="zoom"
           type="button"
           :aria-label="labels.zoomIn"
-          :disabled="scale >= 3"
-          @click="zoomBy(0.25)"
+          :disabled="scale >= maxScale"
+          @click="zoomBy()"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <circle cx="11" cy="11" r="7" />
@@ -472,8 +564,8 @@ defineExpose({
           v-if="zoom"
           type="button"
           :aria-label="labels.zoomOut"
-          :disabled="scale <= 0.5"
-          @click="zoomBy(-0.25)"
+          :disabled="scale <= minScale"
+          @click="zoomBy(-zoomStep)"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <circle cx="11" cy="11" r="7" />
@@ -522,6 +614,58 @@ defineExpose({
   touch-action: none;
   overscroll-behavior: none;
   background: var(--uilo-color-media-backdrop);
+}
+
+.u-image-viewer.is-inline {
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.u-image-viewer.is-inline .u-image-viewer__img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.u-image-viewer.is-inline .u-image-viewer__close,
+.u-image-viewer.is-inline .u-image-viewer__nav {
+  width: 24px;
+  height: 24px;
+  font-size: var(--uilo-font-size-14);
+}
+
+.u-image-viewer.is-inline .u-image-viewer__close {
+  top: var(--uilo-space-2);
+  right: var(--uilo-space-2);
+}
+
+.u-image-viewer.is-inline :where(.u-image-viewer__close svg) {
+  width: 14px;
+  height: 14px;
+}
+
+.u-image-viewer.is-inline .u-image-viewer__toolbar {
+  bottom: var(--uilo-space-2);
+  gap: var(--uilo-space-1);
+  padding: var(--uilo-space-1);
+}
+
+.u-image-viewer.is-inline :where(.u-image-viewer__toolbar button) {
+  width: 24px;
+  height: 24px;
+}
+
+.u-image-viewer.is-inline :where(.u-image-viewer__toolbar svg) {
+  width: 14px;
+  height: 14px;
+}
+
+.u-image-viewer.is-inline .u-image-viewer__indicators {
+  bottom: 2px;
+  font-size: var(--uilo-font-size-12);
 }
 
 .u-image-viewer.is-panning {

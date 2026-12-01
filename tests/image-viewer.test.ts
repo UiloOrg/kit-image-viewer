@@ -36,6 +36,65 @@ describe('UImageViewer', () => {
     ).toBe('A');
   });
 
+  it('inline 模式在文档流中渲染且不抢占焦点', async () => {
+    const wrapper = mountViewer({
+      props: { images, open: true, inline: true },
+      attachTo: document.body,
+    });
+    await nextTick();
+    const root = wrapper.find('.u-image-viewer');
+    expect(root.exists()).toBe(true);
+    expect(root.classes()).toContain('is-inline');
+    expect(root.attributes('role')).toBeUndefined();
+    expect(root.attributes('aria-modal')).toBeUndefined();
+    expect(root.find('.u-image-viewer__close').exists()).toBe(false);
+    expect(document.activeElement).not.toBe(root.element);
+  });
+
+  it('模态模式将焦点移入查看器并限制 Tab 循环', async () => {
+    mountViewer({ props: { images, open: true }, attachTo: document.body });
+    await nextTick();
+    const root = dialog() as HTMLElement;
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('button'));
+    expect(document.activeElement).toBe(buttons[0]);
+
+    buttons.at(-1)?.focus();
+    root.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    expect(document.activeElement).toBe(buttons[0]);
+
+    root.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true }));
+    expect(document.activeElement).toBe(buttons.at(-1));
+  });
+
+  it('closeOnEscape=false 时 Esc 不关闭', async () => {
+    const wrapper = mountViewer({
+      props: { images, open: true, closeOnEscape: false },
+      attachTo: document.body,
+    });
+    dialog()?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await nextTick();
+    expect(wrapper.emitted('update:open')).toBeUndefined();
+    expect(wrapper.emitted('close')).toBeUndefined();
+  });
+
+  it('支持自定义缩放步长与边界', async () => {
+    mountViewer({
+      props: { images, open: true, zoomStep: 0.5, minScale: 1, maxScale: 2 },
+      attachTo: document.body,
+    });
+    const root = dialog() as HTMLElement;
+    const zoomIn = root.querySelector('[aria-label="放大"]') as HTMLButtonElement;
+    zoomIn.click();
+    await nextTick();
+    zoomIn.click();
+    await nextTick();
+    const image = root.querySelector(
+      '.u-carousel__slide:not(.is-clone) .u-image-viewer__img',
+    ) as HTMLImageElement;
+    expect(image.style.transform).toContain('scale(2)');
+    expect(zoomIn.disabled).toBe(true);
+  });
+
   it('关闭按钮使用图标并点击关闭', async () => {
     const wrapper = mountViewer({
       props: { images, open: true },

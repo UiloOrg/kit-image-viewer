@@ -1,5 +1,5 @@
 import { createApp } from 'vue';
 
-import Demo from '../../examples/BasicDemo.vue';
+import Demo from '../../examples/NumberDemo.vue';
 
 createApp(Demo).mount('#app');

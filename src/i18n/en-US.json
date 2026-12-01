@@ -1,6 +1,6 @@
 {
   "meta.title": "Image viewer",
-  "meta.description": "Fullscreen image viewer with pinch and wheel zoom, rotate, swipe and keyboard navigation, dot/number indicators, Escape close and focus restore.",
+  "meta.description": "Fullscreen image viewer with pinch and wheel zoom, rotate, swipe and keyboard navigation, dot/number indicators, Escape close, focus trap and restore, inline preview and reduced-motion support.",
   "props.images": "Image list.",
   "props.index": "Current index.",
   "props.open": "Whether the viewer is open.",
@@ -14,5 +14,12 @@
   "events.change": "Emitted when the image changes.",
   "examples.BasicDemo": "Basic viewer",
   "examples.NumberDemo": "Number indicators and events",
-  "examples.OptionsDemo": "Read-only and close control"
+  "examples.OptionsDemo": "Read-only and close control",
+  "props.inline": "Render inline in the document flow for docs or embedded previews.",
+  "props.closeOnEscape": "Whether Escape closes the viewer.",
+  "props.wheel": "Whether the mouse wheel zooms the image.",
+  "props.focusTrap": "Whether to trap focus inside the modal viewer.",
+  "props.minScale": "Minimum zoom scale.",
+  "props.maxScale": "Maximum zoom scale.",
+  "props.zoomStep": "Zoom step per action."
 }

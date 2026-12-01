@@ -10,12 +10,22 @@ test('image-viewer：打开、切换与关闭', async ({ page }, testInfo) => {
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog.locator('.u-image-viewer__indicators')).toContainText('1 / 3');
+  const close = page.getByRole('button', { name: '关闭' });
+  const reset = page.getByRole('button', { name: '重置' });
+  await expect(close).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(reset).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(close).toBeFocused();
   await captureStep(page, testInfo, '01-open');
 
   await dialog.press('ArrowRight');
   await expect(dialog.locator('.u-image-viewer__indicators')).toContainText('2 / 3');
   await dialog.press('+');
-  await expect(dialog.locator('img')).toHaveCSS('transform', /matrix|scale/);
+  await expect(dialog.locator('.u-carousel__slide.is-active .u-image-viewer__img')).toHaveCSS(
+    'transform',
+    /matrix|scale/,
+  );
   await captureStep(page, testInfo, '02-zoom');
 
   await dialog.press('Escape');

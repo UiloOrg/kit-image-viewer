@@ -4,7 +4,7 @@
 
 > 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
 
-全屏图片查看：双指/滚轮缩放、旋转、触摸滑动与方向键切换、点/数字指示器、Esc 关闭与焦点恢复，支持减少动画偏好。
+全屏图片查看：双指/滚轮缩放、旋转、触摸滑动与方向键切换、点/数字指示器、Esc 关闭、焦点循环与焦点恢复，支持内联预览与减少动画偏好。
 
 - 分类：浮层
 - 起始版本：0.1.0
@@ -314,16 +314,23 @@ const backdropOpen = ref(false);
 
 ### 属性
 
-| 属性               | 类型                    | 默认值    | 说明               |
-| ------------------ | ----------------------- | --------- | ------------------ |
-| `images`           | `ViewerImage[]`         | `—`       | 图片列表。         |
-| `index?`           | `number`                | `—`       | 当前索引。         |
-| `open?`            | `boolean`               | `—`       | 是否打开。         |
-| `zoom?`            | `boolean`               | `true`    | 是否允许缩放。     |
-| `rotate?`          | `boolean`               | `true`    | 是否允许旋转。     |
-| `indicators?`      | `ImageViewerIndicators` | `'point'` | 指示器形态。       |
-| `closeOnBackdrop?` | `boolean`               | `false`   | 点击背景是否关闭。 |
-| `subComponents?`   | `SubComponents`         | `—`       | 内部组件配置。     |
+| 属性               | 类型                    | 默认值    | 说明                                       |
+| ------------------ | ----------------------- | --------- | ------------------------------------------ |
+| `images`           | `ViewerImage[]`         | `—`       | 图片列表。                                 |
+| `index?`           | `number`                | `—`       | 当前索引。                                 |
+| `open?`            | `boolean`               | `—`       | 是否打开。                                 |
+| `zoom?`            | `boolean`               | `true`    | 是否允许缩放。                             |
+| `rotate?`          | `boolean`               | `true`    | 是否允许旋转。                             |
+| `indicators?`      | `ImageViewerIndicators` | `'point'` | 指示器形态。                               |
+| `closeOnBackdrop?` | `boolean`               | `false`   | 点击背景是否关闭。                         |
+| `inline?`          | `boolean`               | `false`   | 内联渲染在文档流中，用于文档或嵌入式预览。 |
+| `closeOnEscape?`   | `boolean`               | `true`    | 是否允许 Esc 关闭。                        |
+| `wheel?`           | `boolean`               | `true`    | 是否允许滚轮缩放。                         |
+| `focusTrap?`       | `boolean`               | `true`    | 模态模式下是否将焦点限制在查看器内。       |
+| `minScale?`        | `number`                | `0.5`     | 最小缩放比例。                             |
+| `maxScale?`        | `number`                | `3`       | 最大缩放比例。                             |
+| `zoomStep?`        | `number`                | `0.25`    | 每次缩放步长。                             |
+| `subComponents?`   | `SubComponents`         | `—`       | 内部组件配置。                             |
 
 ### 事件
 

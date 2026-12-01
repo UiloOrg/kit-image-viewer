@@ -4,7 +4,7 @@ English | [简体中文](https://github.com/UiloOrg/kit-image-viewer/blob/main/R
 
 > Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
 
-Fullscreen image viewer with pinch and wheel zoom, rotate, swipe and keyboard navigation, dot/number indicators, Escape close and focus restore.
+Fullscreen image viewer with pinch and wheel zoom, rotate, swipe and keyboard navigation, dot/number indicators, Escape close, focus trap and restore, inline preview and reduced-motion support.
 
 - Category：Overlay
 - Since：0.1.0
@@ -316,16 +316,23 @@ const backdropOpen = ref(false);
 
 ### Props
 
-| Prop               | Type                    | Default   | Description                                      |
-| ------------------ | ----------------------- | --------- | ------------------------------------------------ |
-| `images`           | `ViewerImage[]`         | `—`       | Image list.                                      |
-| `index?`           | `number`                | `—`       | Current index.                                   |
-| `open?`            | `boolean`               | `—`       | Whether the viewer is open.                      |
-| `zoom?`            | `boolean`               | `true`    | Whether zooming is enabled.                      |
-| `rotate?`          | `boolean`               | `true`    | Whether rotating is enabled.                     |
-| `indicators?`      | `ImageViewerIndicators` | `'point'` | Indicator type.                                  |
-| `closeOnBackdrop?` | `boolean`               | `false`   | Whether clicking the backdrop closes the viewer. |
-| `subComponents?`   | `SubComponents`         | `—`       | Internal component configuration.                |
+| Prop               | Type                    | Default   | Description                                                       |
+| ------------------ | ----------------------- | --------- | ----------------------------------------------------------------- |
+| `images`           | `ViewerImage[]`         | `—`       | Image list.                                                       |
+| `index?`           | `number`                | `—`       | Current index.                                                    |
+| `open?`            | `boolean`               | `—`       | Whether the viewer is open.                                       |
+| `zoom?`            | `boolean`               | `true`    | Whether zooming is enabled.                                       |
+| `rotate?`          | `boolean`               | `true`    | Whether rotating is enabled.                                      |
+| `indicators?`      | `ImageViewerIndicators` | `'point'` | Indicator type.                                                   |
+| `closeOnBackdrop?` | `boolean`               | `false`   | Whether clicking the backdrop closes the viewer.                  |
+| `inline?`          | `boolean`               | `false`   | Render inline in the document flow for docs or embedded previews. |
+| `closeOnEscape?`   | `boolean`               | `true`    | Whether Escape closes the viewer.                                 |
+| `wheel?`           | `boolean`               | `true`    | Whether the mouse wheel zooms the image.                          |
+| `focusTrap?`       | `boolean`               | `true`    | Whether to trap focus inside the modal viewer.                    |
+| `minScale?`        | `number`                | `0.5`     | Minimum zoom scale.                                               |
+| `maxScale?`        | `number`                | `3`       | Maximum zoom scale.                                               |
+| `zoomStep?`        | `number`                | `0.25`    | Zoom step per action.                                             |
+| `subComponents?`   | `SubComponents`         | `—`       | Internal component configuration.                                 |
 
 ### Events
 
