@@ -330,7 +330,7 @@ const backdropOpen = ref(false);
 | `minScale?`        | `number`                | `0.5`     | 最小缩放比例。                             |
 | `maxScale?`        | `number`                | `3`       | 最大缩放比例。                             |
 | `zoomStep?`        | `number`                | `0.25`    | 每次缩放步长。                             |
-| `subComponents?`   | `SubComponents`         | `—`       | 内部组件配置。                             |
+| `subComponents?`   | `SubComponents`         | `{}`      | 内部组件配置。                             |
 
 ### 事件
 

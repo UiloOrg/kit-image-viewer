@@ -332,7 +332,7 @@ const backdropOpen = ref(false);
 | `minScale?`        | `number`                | `0.5`     | Minimum zoom scale.                                               |
 | `maxScale?`        | `number`                | `3`       | Maximum zoom scale.                                               |
 | `zoomStep?`        | `number`                | `0.25`    | Zoom step per action.                                             |
-| `subComponents?`   | `SubComponents`         | `—`       | Internal component configuration.                                 |
+| `subComponents?`   | `SubComponents`         | `{}`      | Internal component configuration.                                 |
 
 ### Events
 

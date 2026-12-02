@@ -165,7 +165,7 @@ export interface Emits {
 
 <script setup lang="ts">
 import { UCarousel } from '@uilo/kit-carousel';
-import { useUiloConfig } from '@uilo/kit-config';
+import { useUiloConfig, useComponentProps } from '@uilo/kit-config';
 import { useScrollLock, useZIndex } from '@uilo/kit-overlay';
 import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
 import { useControllableState } from '@uilo/kit-use-controllable-state';
@@ -173,7 +173,7 @@ import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 
 import type { CarouselItem } from '@uilo/kit-carousel';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   zoom: true,
   rotate: true,
   indicators: 'point',
@@ -188,7 +188,7 @@ const props = withDefaults(defineProps<Props>(), {
   subComponents: () => ({}),
 });
 const emit = defineEmits<Emits>();
-
+const props = useComponentProps('UImageViewer', rawProps);
 const config = useUiloConfig();
 const labels = computed(() => config.value.locale.imageViewer);
 const dialogRef = ref<HTMLElement | null>(null);

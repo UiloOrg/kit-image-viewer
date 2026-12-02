@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as UImageViewer } from './UImageViewer.vue';
 export type {
   Emits as ImageViewerEmits,
