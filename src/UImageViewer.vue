@@ -607,7 +607,7 @@ defineExpose({
 .u-image-viewer {
   position: fixed;
   inset: 0;
-  z-index: var(--uilo-z-modal, 3000);
+  z-index: var(--uilo-z-modal);
   display: flex;
   align-items: center;
   justify-content: center;

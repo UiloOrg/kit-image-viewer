@@ -27,12 +27,13 @@
     "test:coverage": "vitest run --coverage --coverage.reportsDirectory=coverage --coverage.reporter=json-summary --coverage.reporter=text",
     "format:check": "prettier --check .",
     "prepare": "simple-git-hooks",
-    "test:rules": "uilo-rules index --write && uilo-rules validate && uilo-rules check-rules && uilo-rules index --check && uilo-rules check",
+    "test:rules": "uilo-rules validate && uilo-rules check-rules && uilo-rules index --check && uilo-rules check",
     "ci": "uilo-ci",
     "dev": "vite build --watch",
     "test:watch": "vitest",
     "docs:gen": "uilo-docs --root . --standalone && prettier --write README.md README.zh-CN.md",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "postinstall": "uilo-rules index --write"
   },
   "peerDependencies": {
     "vue": "^3.5.0"
@@ -42,6 +43,7 @@
     "@uilo/cli-config": "^0.1.1",
     "@uilo/cli-docs": "^0.2.0",
     "@uilo/cli-rules": "^0.1.0",
+    "@uilo/kit-button": "^0.2.0",
     "@uilo/lint-config": "^0.1.1",
     "@uilo/test-utils": "^0.1.0",
     "@vitejs/plugin-vue": "^5.2.1",

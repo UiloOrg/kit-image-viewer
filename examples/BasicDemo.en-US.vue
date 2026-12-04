@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { UImage } from '@uilo/kit-image';
 import { ref } from 'vue';
 
 import { UImageViewer } from '@uilo/kit-image-viewer';
@@ -31,16 +33,16 @@ const show = (value: number): void => {
 <template>
   <div class="viewer-basic">
     <div class="viewer-thumbs">
-      <button
+      <UButton
         v-for="(image, itemIndex) in images"
         :key="image.alt"
-        type="button"
+        variant="ghost"
         class="viewer-thumb"
         @click="show(itemIndex)"
       >
-        <img :src="image.src" :alt="image.alt" />
+        <UImage class="viewer-thumb__image" :src="image.src" :alt="image.alt" fit="cover" />
         <span class="viewer-thumb__index">{{ itemIndex + 1 }}</span>
-      </button>
+      </UButton>
     </div>
     <p class="viewer-hint">
       Click a cover to open the viewer; swipe, arrow keys and wheel zoom are supported.
@@ -64,19 +66,20 @@ const show = (value: number): void => {
 
 .viewer-thumb {
   position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
   padding: 0;
   overflow: hidden;
   background: none;
   border: 1px solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-md);
-  cursor: pointer;
+  white-space: normal;
 }
 
-.viewer-thumb img {
-  display: block;
+.viewer-thumb__image {
   width: 100%;
   aspect-ratio: 3 / 2;
-  object-fit: cover;
 }
 
 .viewer-thumb__index {
@@ -92,6 +95,7 @@ const show = (value: number): void => {
 }
 
 .viewer-thumb:hover {
+  background: none;
   border-color: var(--uilo-color-border-strong);
 }
 
