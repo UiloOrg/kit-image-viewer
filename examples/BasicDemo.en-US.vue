@@ -61,7 +61,7 @@ const show = (value: number): void => {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--uilo-space-3);
-  max-width: 520px;
+  max-width: calc(520 * var(--uilo-unit));
 }
 
 .viewer-thumb {
@@ -72,7 +72,7 @@ const show = (value: number): void => {
   padding: 0;
   overflow: hidden;
   background: none;
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-md);
   white-space: normal;
 }

@@ -632,8 +632,8 @@ defineExpose({
 
 .u-image-viewer.is-inline .u-image-viewer__close,
 .u-image-viewer.is-inline .u-image-viewer__nav {
-  width: 24px;
-  height: 24px;
+  width: var(--uilo-size-24);
+  height: var(--uilo-size-24);
   font-size: var(--uilo-font-size-14);
 }
 
@@ -643,8 +643,8 @@ defineExpose({
 }
 
 .u-image-viewer.is-inline :where(.u-image-viewer__close svg) {
-  width: 14px;
-  height: 14px;
+  width: var(--uilo-size-14);
+  height: var(--uilo-size-14);
 }
 
 .u-image-viewer.is-inline .u-image-viewer__toolbar {
@@ -654,17 +654,17 @@ defineExpose({
 }
 
 .u-image-viewer.is-inline :where(.u-image-viewer__toolbar button) {
-  width: 24px;
-  height: 24px;
+  width: var(--uilo-size-24);
+  height: var(--uilo-size-24);
 }
 
 .u-image-viewer.is-inline :where(.u-image-viewer__toolbar svg) {
-  width: 14px;
-  height: 14px;
+  width: var(--uilo-size-14);
+  height: var(--uilo-size-14);
 }
 
 .u-image-viewer.is-inline .u-image-viewer__indicators {
-  bottom: 2px;
+  bottom: var(--uilo-size-2);
   font-size: var(--uilo-font-size-12);
 }
 
@@ -727,7 +727,7 @@ defineExpose({
   line-height: var(--uilo-line-height-none);
   cursor: pointer;
   background: var(--uilo-color-media-control-bg);
-  border: 1px solid var(--uilo-color-media-control-border);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-media-control-border);
   border-radius: var(--uilo-radius-full);
   box-shadow: var(--uilo-shadow-md);
   transition:
@@ -786,7 +786,7 @@ defineExpose({
   gap: var(--uilo-space-1);
   padding: var(--uilo-space-1);
   background: var(--uilo-color-media-toolbar-bg);
-  border: 1px solid var(--uilo-color-media-control-border);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-media-control-border);
   border-radius: var(--uilo-radius-full);
   box-shadow: var(--uilo-shadow-md);
   transform: translateX(-50%);
