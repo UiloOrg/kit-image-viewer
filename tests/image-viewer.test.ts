@@ -191,6 +191,29 @@ describe('UImageViewer', () => {
     expect(image.style.transform).toContain('scale(2.25)');
   });
 
+  it('触控板双指缩放按滚动量连续调整', async () => {
+    mountViewer({
+      props: { images, open: true },
+      attachTo: document.body,
+    });
+    const root = dialog() as HTMLElement;
+    const image = root.querySelector(
+      '.u-carousel__slide:not(.is-clone) .u-image-viewer__img',
+    ) as HTMLImageElement;
+    const pinch = (deltaY: number): void => {
+      image.dispatchEvent(
+        new WheelEvent('wheel', { deltaY, ctrlKey: true, bubbles: true, cancelable: true }),
+      );
+    };
+
+    pinch(-8);
+    await nextTick();
+    expect(image.style.transform).toContain('scale(1.04)');
+    pinch(-8);
+    await nextTick();
+    expect(image.style.transform).toContain('scale(1.08)');
+  });
+
   it('缩放后拖动平移图片且不触发切换', async () => {
     const wrapper = mountViewer({
       props: { images, open: true },

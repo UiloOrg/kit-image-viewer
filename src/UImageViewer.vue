@@ -174,6 +174,7 @@ import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import type { CarouselItem } from '@uilo/kit-carousel';
 
 const rawProps = withDefaults(defineProps<Props>(), {
+  index: undefined,
   zoom: true,
   rotate: true,
   indicators: 'point',
@@ -286,6 +287,15 @@ const zoomBy = (step = props.zoomStep): void => {
   if (scale.value <= 1) offset.value = { x: 0, y: 0 };
 };
 
+const zoomContinuous = (step: number): void => {
+  if (!props.zoom) return;
+  scale.value = Math.min(
+    props.maxScale,
+    Math.max(props.minScale, Number((scale.value + step).toFixed(3))),
+  );
+  if (scale.value <= 1) offset.value = { x: 0, y: 0 };
+};
+
 const rotateBy = (): void => {
   if (!props.rotate) return;
   rotation.value = (rotation.value + 90) % 360;
@@ -303,7 +313,7 @@ const onBackdrop = (event: MouseEvent): void => {
     return;
   }
   const target = event.target as Element | null;
-  if (target?.closest?.('.u-image-viewer__img, button')) return;
+  if (target?.closest?.('.u-image-viewer__img, .u-image-viewer__point, button')) return;
   if (props.closeOnBackdrop) close();
 };
 
@@ -342,6 +352,12 @@ const onKeydown = (event: KeyboardEvent): void => {
 const onWheel = (event: WheelEvent): void => {
   if (!props.wheel) return;
   event.preventDefault();
+  // 触控板双指缩放由浏览器合成为 ctrl+wheel，delta 很小且高频，按滚动量连续缩放
+  if (event.ctrlKey) {
+    const delta = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? event.deltaY * 16 : event.deltaY;
+    zoomContinuous(-delta * 0.005);
+    return;
+  }
   zoomBy(event.deltaY > 0 ? -props.zoomStep : props.zoomStep);
 };
 
@@ -547,57 +563,62 @@ defineExpose({
       >
         ›
       </button>
-      <div v-if="zoom || rotate" class="u-image-viewer__toolbar">
-        <button
-          v-if="zoom"
-          type="button"
-          :aria-label="labels.zoomIn"
-          :disabled="scale >= maxScale"
-          @click="zoomBy()"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M11 8v6M8 11h6M20 20l-3.6-3.6" />
-          </svg>
-        </button>
-        <button
-          v-if="zoom"
-          type="button"
-          :aria-label="labels.zoomOut"
-          :disabled="scale <= minScale"
-          @click="zoomBy(-zoomStep)"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M8 11h6M20 20l-3.6-3.6" />
-          </svg>
-        </button>
-        <button v-if="rotate" type="button" :aria-label="labels.rotate" @click="rotateBy">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M20 12a8 8 0 1 1-2.34-5.66" />
-            <path d="M20 4v6h-6" />
-          </svg>
-        </button>
-        <button type="button" :aria-label="labels.reset" @click="resetTransform">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M9 14 4 9l5-5" />
-            <path d="M4 9h10a6 6 0 0 1 0 12h-3" />
-          </svg>
-        </button>
-      </div>
-      <div v-if="indicators !== 'none' && list.length > 1" class="u-image-viewer__indicators">
-        <template v-if="indicators === 'number'">
-          <span>{{ current + 1 }} / {{ list.length }}</span>
-        </template>
-        <template v-else>
-          <span
-            v-for="(image, itemIndex) in list"
-            :key="image.src"
-            class="u-image-viewer__point"
-            :class="{ 'is-active': itemIndex === current }"
-            @click="jumpTo(itemIndex)"
-          />
-        </template>
+      <div
+        v-if="zoom || rotate || (indicators !== 'none' && list.length > 1)"
+        class="u-image-viewer__footer"
+      >
+        <div v-if="zoom || rotate" class="u-image-viewer__toolbar">
+          <button
+            v-if="zoom"
+            type="button"
+            :aria-label="labels.zoomIn"
+            :disabled="scale >= maxScale"
+            @click="zoomBy()"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M11 8v6M8 11h6M20 20l-3.6-3.6" />
+            </svg>
+          </button>
+          <button
+            v-if="zoom"
+            type="button"
+            :aria-label="labels.zoomOut"
+            :disabled="scale <= minScale"
+            @click="zoomBy(-zoomStep)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M8 11h6M20 20l-3.6-3.6" />
+            </svg>
+          </button>
+          <button v-if="rotate" type="button" :aria-label="labels.rotate" @click="rotateBy">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20 12a8 8 0 1 1-2.34-5.66" />
+              <path d="M20 4v6h-6" />
+            </svg>
+          </button>
+          <button type="button" :aria-label="labels.reset" @click="resetTransform">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M9 14 4 9l5-5" />
+              <path d="M4 9h10a6 6 0 0 1 0 12h-3" />
+            </svg>
+          </button>
+        </div>
+        <div v-if="indicators !== 'none' && list.length > 1" class="u-image-viewer__indicators">
+          <template v-if="indicators === 'number'">
+            <span>{{ current + 1 }} / {{ list.length }}</span>
+          </template>
+          <template v-else>
+            <span
+              v-for="(image, itemIndex) in list"
+              :key="image.src"
+              class="u-image-viewer__point"
+              :class="{ 'is-active': itemIndex === current }"
+              @click="jumpTo(itemIndex)"
+            />
+          </template>
+        </div>
       </div>
     </div>
   </Teleport>
@@ -625,11 +646,6 @@ defineExpose({
   border-radius: inherit;
 }
 
-.u-image-viewer.is-inline .u-image-viewer__img {
-  max-width: 100%;
-  max-height: 100%;
-}
-
 .u-image-viewer.is-inline .u-image-viewer__close,
 .u-image-viewer.is-inline .u-image-viewer__nav {
   width: var(--uilo-size-24);
@@ -647,8 +663,12 @@ defineExpose({
   height: var(--uilo-size-14);
 }
 
-.u-image-viewer.is-inline .u-image-viewer__toolbar {
+.u-image-viewer.is-inline .u-image-viewer__footer {
   bottom: var(--uilo-space-2);
+  gap: var(--uilo-space-1);
+}
+
+.u-image-viewer.is-inline .u-image-viewer__toolbar {
   gap: var(--uilo-space-1);
   padding: var(--uilo-space-1);
 }
@@ -664,7 +684,6 @@ defineExpose({
 }
 
 .u-image-viewer.is-inline .u-image-viewer__indicators {
-  bottom: var(--uilo-size-2);
   font-size: var(--uilo-font-size-12);
 }
 
@@ -693,21 +712,30 @@ defineExpose({
 }
 
 .u-image-viewer__carousel :deep(.u-carousel__viewport),
+.u-image-viewer__carousel :deep(.u-carousel__track),
 .u-image-viewer__carousel :deep(.u-carousel__slide) {
   height: 100%;
 }
 
 .u-image-viewer__stage {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   height: 100%;
+  padding: calc(var(--uilo-space-16) + var(--uilo-space-10) + var(--uilo-safe-area-top))
+    var(--uilo-space-6)
+    calc(var(--uilo-space-16) + var(--uilo-space-10) + var(--uilo-safe-area-bottom));
+}
+
+.u-image-viewer.is-inline .u-image-viewer__stage {
+  padding: 0;
 }
 
 .u-image-viewer__img {
-  max-width: min(92vw, var(--uilo-media-image-max-width));
-  max-height: 86vh;
+  max-width: min(100%, var(--uilo-media-image-max-width));
+  max-height: 100%;
   object-fit: contain;
   transition: transform var(--uilo-duration-normal) var(--uilo-ease-out);
 }
@@ -749,8 +777,8 @@ defineExpose({
 }
 
 .u-image-viewer__close {
-  top: max(var(--uilo-space-4), env(safe-area-inset-top));
-  right: max(var(--uilo-space-4), env(safe-area-inset-right));
+  top: calc(var(--uilo-space-4) + var(--uilo-safe-area-top));
+  right: calc(var(--uilo-space-4) + env(safe-area-inset-right, 0px));
 }
 
 .u-image-viewer__close svg {
@@ -778,10 +806,19 @@ defineExpose({
   right: var(--uilo-space-4);
 }
 
-.u-image-viewer__toolbar {
+.u-image-viewer__footer {
   position: absolute;
-  bottom: var(--uilo-space-6);
+  bottom: calc(var(--uilo-space-6) + var(--uilo-safe-area-bottom));
   left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--uilo-space-2);
+  transform: translateX(-50%);
+}
+
+.u-image-viewer__toolbar {
   display: flex;
   gap: var(--uilo-space-1);
   padding: var(--uilo-space-1);
@@ -789,7 +826,6 @@ defineExpose({
   border: var(--uilo-border-width-hairline) solid var(--uilo-color-media-control-border);
   border-radius: var(--uilo-radius-full);
   box-shadow: var(--uilo-shadow-md);
-  transform: translateX(-50%);
 }
 
 .u-image-viewer__toolbar button {
@@ -832,9 +868,8 @@ defineExpose({
 }
 
 .u-image-viewer__indicators {
-  position: absolute;
-  bottom: var(--uilo-space-2);
   display: flex;
+  align-items: center;
   gap: var(--uilo-space-1);
   color: var(--uilo-color-media-fg);
   font-family: var(--uilo-font-sans);
@@ -854,16 +889,18 @@ defineExpose({
 }
 
 @media (width <= 480px) {
-  .u-image-viewer__img {
-    max-width: 96vw;
-  }
-
   .u-image-viewer__nav {
     display: none;
   }
 
-  .u-image-viewer__toolbar {
-    bottom: var(--uilo-space-4);
+  .u-image-viewer__stage {
+    padding: calc(var(--uilo-space-16) + var(--uilo-space-8) + var(--uilo-safe-area-top))
+      var(--uilo-space-4)
+      calc(var(--uilo-space-16) + var(--uilo-space-8) + var(--uilo-safe-area-bottom));
+  }
+
+  .u-image-viewer__footer {
+    bottom: calc(var(--uilo-space-4) + var(--uilo-safe-area-bottom));
   }
 
   .u-image-viewer__toolbar button {
