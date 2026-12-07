@@ -16,8 +16,8 @@ const images = [
 <style scoped>
 .gallery-demo {
   box-sizing: border-box;
-  width: 200px;
-  height: 110px;
+  width: calc(200 * var(--uilo-unit));
+  height: calc(110 * var(--uilo-unit));
   overflow: hidden;
   border-radius: var(--uilo-radius-lg);
 }
