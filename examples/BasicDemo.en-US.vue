@@ -99,11 +99,6 @@ const show = (value: number): void => {
   border-color: var(--uilo-color-border-strong);
 }
 
-.viewer-thumb:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
-}
-
 .viewer-hint {
   margin: 0;
   color: var(--uilo-color-text-muted);

@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UImageViewer Image viewer
 
 English | [简体中文](https://github.com/UiloOrg/kit-image-viewer/blob/main/README.zh-CN.md)
@@ -91,7 +98,7 @@ const show = (value: number): void => {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--uilo-space-3);
-  max-width: 520px;
+  max-width: calc(520 * var(--uilo-unit));
 }
 
 .viewer-thumb {
@@ -102,7 +109,7 @@ const show = (value: number): void => {
   padding: 0;
   overflow: hidden;
   background: none;
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-md);
   white-space: normal;
 }
@@ -127,11 +134,6 @@ const show = (value: number): void => {
 .viewer-thumb:hover {
   background: none;
   border-color: var(--uilo-color-border-strong);
-}
-
-.viewer-thumb:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
 }
 
 .viewer-hint {

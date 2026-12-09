@@ -769,13 +769,6 @@ defineExpose({
   border-color: var(--uilo-color-media-control-border-hover);
 }
 
-.u-image-viewer__close:focus-visible,
-.u-image-viewer__nav:focus-visible,
-.u-image-viewer__toolbar button:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-media-fg);
-  outline-offset: var(--uilo-focus-ring-offset);
-}
-
 .u-image-viewer__close {
   top: calc(var(--uilo-space-4) + var(--uilo-safe-area-top));
   right: calc(var(--uilo-space-4) + env(safe-area-inset-right, 0px));
@@ -844,8 +837,22 @@ defineExpose({
   transition: background var(--uilo-duration-fast) var(--uilo-ease-out);
 }
 
-.u-image-viewer__toolbar button:hover {
-  background: var(--uilo-color-media-control-bg);
+@media (hover: hover) and (pointer: fine) {
+  .u-image-viewer__toolbar button:hover {
+    background: var(--uilo-color-media-control-bg);
+  }
+}
+
+@media (pointer: coarse) {
+  .u-image-viewer__toolbar button {
+    width: var(--uilo-control-height-touch-min);
+    height: var(--uilo-control-height-touch-min);
+  }
+
+  .u-image-viewer__close {
+    width: var(--uilo-control-height-touch-min);
+    height: var(--uilo-control-height-touch-min);
+  }
 }
 
 .u-image-viewer__toolbar button:disabled {
