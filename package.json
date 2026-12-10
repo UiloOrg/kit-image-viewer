@@ -47,7 +47,7 @@
     "@uilo/cli-docs": "^0.3.1",
     "@uilo/cli-rules": "^0.1.5",
     "@uilo/kit-button": "^0.2.0",
-    "@uilo/lint-config": "^0.1.4",
+    "@uilo/lint-config": "^0.1.5",
     "@uilo/test-utils": "^0.1.0",
     "@vitejs/plugin-vue": "^5.2.1",
     "@vitest/browser": "2.1.9",
