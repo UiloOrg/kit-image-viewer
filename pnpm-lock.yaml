@@ -9,45 +9,45 @@ importers:
   .:
     dependencies:
       '@uilo/kit-carousel':
-        specifier: ^0.2.0
-        version: 0.2.0(vue@3.5.13(typescript@5.9.3))
+        specifier: ^0.2.1
+        version: 0.2.1(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)(vue@3.5.13(typescript@5.9.3))
       '@uilo/kit-config':
-        specifier: ^0.1.1
-        version: 0.1.1(vue@3.5.13(typescript@5.9.3))
+        specifier: ^0.1.3
+        version: 0.1.3(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)(vue@3.5.13(typescript@5.9.3))
       '@uilo/kit-overlay':
-        specifier: ^0.1.1
-        version: 0.1.1(vue@3.5.13(typescript@5.9.3))
+        specifier: ^0.1.2
+        version: 0.1.2(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)(vue@3.5.13(typescript@5.9.3))
       '@uilo/kit-style':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.1
+        version: 0.1.1(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/kit-sub-components':
-        specifier: ^0.1.0
-        version: 0.1.0
-      '@uilo/kit-tokens':
         specifier: ^0.1.1
         version: 0.1.1
+      '@uilo/kit-tokens':
+        specifier: ^0.1.3
+        version: 0.1.3(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/kit-use-controllable-state':
-        specifier: ^0.1.1
-        version: 0.1.1(vue@3.5.13(typescript@5.9.3))
+        specifier: ^0.1.2
+        version: 0.1.2(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)(vue@3.5.13(typescript@5.9.3))
     devDependencies:
       '@playwright/test':
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-docs':
-        specifier: ^0.3.1
-        version: 0.3.1
+        specifier: ^0.3.4
+        version: 0.3.4(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-publish':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.1
+        version: 0.1.1
       '@uilo/config':
         specifier: ^0.2.0
         version: 0.2.0(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/kit-button':
-        specifier: ^0.2.0
-        version: 0.2.0(vue@3.5.13(typescript@5.9.3))
+        specifier: ^0.2.1
+        version: 0.2.1(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)(vue@3.5.13(typescript@5.9.3))
       '@uilo/test-utils':
-        specifier: ^0.1.0
-        version: 0.1.0(@playwright/test@1.65.1)
+        specifier: ^0.1.1
+        version: 0.1.1(@playwright/test@1.65.1)
       '@vitejs/plugin-vue':
         specifier: ^5.2.1
         version: 5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3))
@@ -1117,14 +1117,15 @@ packages:
     resolution: {integrity: sha512-NAGrjn0Pitjqzq/GkgMC4kBYm233PQ8GffyQ9+kTA3AlNQYEzOf25EIM02BAHZv5FRJSpHpJk+OGUxVkOB93GQ==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@uilo/cli-docs@0.3.1':
-    resolution: {integrity: sha512-J2YuKu88pxFKCyWJrHJs+UY5QdOqZimpVwH2Hh7x8u3KRjJKTHsbm3YAlA4stbsNp+3Be9TmkiYOhCijrekxUQ==, tarball: http://127.0.0.1:4873/@uilo/cli-docs/-/cli-docs-0.3.1.tgz}
+  '@uilo/cli-docs@0.3.4':
+    resolution: {integrity: sha512-D+UBE7vJQ0ADb9eCMaqOi9lpMeXfx/09CCPrNzIZxNlXbqs+A7vyB3ixt+0upMysCz0YZIkVHNvxF2uOEbQQLQ==, tarball: http://127.0.0.1:4873/@uilo/cli-docs/-/cli-docs-0.3.4.tgz}
     engines: {node: '>=24'}
     hasBin: true
 
-  '@uilo/cli-publish@0.1.0':
-    resolution: {integrity: sha512-7KyrjgUuzl9hM0SLr3k04pjPxJeyCWkttbqU3xYMKM+zTFhtQqwQ9BPFcKvEokfIqZtwvgBOzIJ88eqFlIgN7g==, tarball: http://127.0.0.1:4873/@uilo/cli-publish/-/cli-publish-0.1.0.tgz}
+  '@uilo/cli-publish@0.1.1':
+    resolution: {integrity: sha512-CZs2885fXZTZtgyriLMp+UrNoua46uHyty1xLEJIeLPT7gRpgwI0uTCmb8C93DAyQrM6KKDUkwfOELMgxAVfJw==, tarball: http://127.0.0.1:4873/@uilo/cli-publish/-/cli-publish-0.1.1.tgz}
     engines: {node: '>=24'}
+    hasBin: true
 
   '@uilo/config@0.2.0':
     resolution: {integrity: sha512-bsBEseQjR+4Ymp61omKbRspc8ChnHQMYPJZO2zxuQuEXjcLkFAEh6aJwdinScKU/go/X6cMcEWTYvJjb4etTVA==, tarball: http://127.0.0.1:4873/@uilo/config/-/config-0.2.0.tgz}
@@ -1136,20 +1137,20 @@ packages:
       vite: ^6.0.5
       vitest: ^2.1.8
 
-  '@uilo/kit-button@0.2.0':
-    resolution: {integrity: sha512-0n6DW3BuuPMjAZVXXInw8WCvJwzz+OCdOsNdqEzMhl+ikUzGd5cxZ7Tl+zmlzaFAv8CUyUTbG4BGOeEkDty8dQ==, tarball: http://127.0.0.1:4873/@uilo/kit-button/-/kit-button-0.2.0.tgz}
+  '@uilo/kit-button@0.2.1':
+    resolution: {integrity: sha512-uCh7BcwXOo74pvJMI3ssoi+EKxcHfAG95ebWjs8M4UbLtYjUyFnO1O4JN6bQCFi0BtP7P6v6EP5esDpJHZlgdA==, tarball: http://127.0.0.1:4873/@uilo/kit-button/-/kit-button-0.2.1.tgz}
     engines: {node: '>=24'}
     peerDependencies:
       vue: ^3.5.0
 
-  '@uilo/kit-carousel@0.2.0':
-    resolution: {integrity: sha512-jdSLY2Lk5O46SSB4x30Z4MAczAH0Wr6pqCl5xeGcP9L0IE1zN0a+lBF8SoCH1I41fP9C1jT2TTXOweMWCZvMUg==, tarball: http://127.0.0.1:4873/@uilo/kit-carousel/-/kit-carousel-0.2.0.tgz}
+  '@uilo/kit-carousel@0.2.1':
+    resolution: {integrity: sha512-c3oO29K1jfKXiyFKK4D9U5EQ7pDbN9cDDf6jGILxsi1vd/rxYli8I2GAaXUekkYElapzMN+VpnIqgjMxDGdkaA==, tarball: http://127.0.0.1:4873/@uilo/kit-carousel/-/kit-carousel-0.2.1.tgz}
     engines: {node: '>=24'}
     peerDependencies:
       vue: ^3.5.0
 
-  '@uilo/kit-config@0.1.1':
-    resolution: {integrity: sha512-LCFIlW4+1uBWRy+xlce7YSpZcw8IUVE1lN67CASg53KXKZ+wc7b7DTnbpJmHVRIjBSyH9RcT2zld4NH4mzju7w==, tarball: http://127.0.0.1:4873/@uilo/kit-config/-/kit-config-0.1.1.tgz}
+  '@uilo/kit-config@0.1.3':
+    resolution: {integrity: sha512-C/wK4OfFSKPvTpaS3Es0CTRREZ33WcjoRBTez8zO0+V/hF6SVZZxQhVUOi6wXx/jBeBP/4ACekAkpKpqh15Ejg==, tarball: http://127.0.0.1:4873/@uilo/kit-config/-/kit-config-0.1.3.tgz}
     engines: {node: '>=24'}
     peerDependencies:
       vue: ^3.5.0
@@ -1160,32 +1161,32 @@ packages:
     peerDependencies:
       vue: ^3.5.0
 
-  '@uilo/kit-overlay@0.1.1':
-    resolution: {integrity: sha512-ipno6YcBx6pkmYk3a1kgi8Tfh0XfRlFko5JWaS4rGvpX8w0zhW9mnh468KSc+GdbpWtWkilHCPK5x3tZMQJfVg==, tarball: http://127.0.0.1:4873/@uilo/kit-overlay/-/kit-overlay-0.1.1.tgz}
+  '@uilo/kit-overlay@0.1.2':
+    resolution: {integrity: sha512-qPtrsW7S5iW2QhOcrLSmVct5KN1Kfke0CufgHags7mNGzhpsYFoFRSdE/d+1RvFKqNS6NUsGAagnLY/yk5/mDg==, tarball: http://127.0.0.1:4873/@uilo/kit-overlay/-/kit-overlay-0.1.2.tgz}
     engines: {node: '>=24'}
     peerDependencies:
       vue: ^3.5.0
 
-  '@uilo/kit-style@0.1.0':
-    resolution: {integrity: sha512-4P7BMaRtKW03T3/2gxE8N4h+MpqFiEvRjUYeSPMQDy7KLSSBeTB6qDcbyFHCzk3hRh9RAfFzT/V9gY2EPLvZKA==, tarball: http://127.0.0.1:4873/@uilo/kit-style/-/kit-style-0.1.0.tgz}
+  '@uilo/kit-style@0.1.1':
+    resolution: {integrity: sha512-2/GzXtXVETZcCeaawI7Tt1Zd2bmesQsW6uH0/5VqahpirFR8qfycPabxeODGnvFsUZt/ZowlSVqHyyHglZJi0A==, tarball: http://127.0.0.1:4873/@uilo/kit-style/-/kit-style-0.1.1.tgz}
     engines: {node: '>=24'}
 
-  '@uilo/kit-sub-components@0.1.0':
-    resolution: {integrity: sha512-0mt2txM38t28fsV5yX785Z6z5KmJAdsuZ2ge122BJi8W7PXS83hcp/9I2peOmU7FcS7nbXaYuB5z/kQHASb6Xw==, tarball: http://127.0.0.1:4873/@uilo/kit-sub-components/-/kit-sub-components-0.1.0.tgz}
+  '@uilo/kit-sub-components@0.1.1':
+    resolution: {integrity: sha512-FxaTDLDh7BaQa5XSZKXtdNYIXXl9nurKds+ea5gOhZAdd4gDfncma9OSgqo25x3cSl7LHFVKgFyOl1AN0roVzA==, tarball: http://127.0.0.1:4873/@uilo/kit-sub-components/-/kit-sub-components-0.1.1.tgz}
     engines: {node: '>=24'}
 
-  '@uilo/kit-tokens@0.1.1':
-    resolution: {integrity: sha512-poLZG0IpuCc8393vBJEqbSGvLsXjsa/6hicTk5hqJcIj1m3QW4ry3AjJyovvdXYcV8iZKdmdKRUxDXHVDoSfsQ==, tarball: http://127.0.0.1:4873/@uilo/kit-tokens/-/kit-tokens-0.1.1.tgz}
+  '@uilo/kit-tokens@0.1.3':
+    resolution: {integrity: sha512-tgGbuz3GouNOUQR39kVtBLjLN7n+LQRLHfCQQ9uzGuAMDk25cJstuLWOM9GgwVLUYjPRAW4TIqv2/zqGH3dvbg==, tarball: http://127.0.0.1:4873/@uilo/kit-tokens/-/kit-tokens-0.1.3.tgz}
     engines: {node: '>=24'}
 
-  '@uilo/kit-use-controllable-state@0.1.1':
-    resolution: {integrity: sha512-UAtWq896lM/ZuDv/hnpJMr1dz3b/zi3U5qNNBcgGlQZwnOU07neT0AktuKX57M78PjYXbfFaAjeHjrcvAXgizQ==, tarball: http://127.0.0.1:4873/@uilo/kit-use-controllable-state/-/kit-use-controllable-state-0.1.1.tgz}
+  '@uilo/kit-use-controllable-state@0.1.2':
+    resolution: {integrity: sha512-PaUXaPosRb2Rxz6Net58V5D6xQrPdTUpHYyTJe+JYSXP+w8r4fh3s8DQUNJiVwz5I2FiBecPjbv9dfRvy5bVEw==, tarball: http://127.0.0.1:4873/@uilo/kit-use-controllable-state/-/kit-use-controllable-state-0.1.2.tgz}
     engines: {node: '>=24'}
     peerDependencies:
       vue: ^3.5.0
 
-  '@uilo/test-utils@0.1.0':
-    resolution: {integrity: sha512-7/LKih1EP04ZtCB3jdkES245bFTTislHWdshPjqMOg9wK1Ky8fA24aUilyw5sBBhRcBVpeIudzaX8MAhaOMzYw==, tarball: http://127.0.0.1:4873/@uilo/test-utils/-/test-utils-0.1.0.tgz}
+  '@uilo/test-utils@0.1.1':
+    resolution: {integrity: sha512-g7LOtKUd1lFeKBpTah9Ed9U0t8mL10fIoxKN7Kiywolqsqtdf8aza1aj4IOv1BF+pYQ8gfHZ3jNSK1tZ7j0edQ==, tarball: http://127.0.0.1:4873/@uilo/test-utils/-/test-utils-0.1.1.tgz}
     engines: {node: '>=24'}
     peerDependencies:
       '@playwright/test': '>=1.49.0'
@@ -4625,11 +4626,21 @@ snapshots:
       '@typescript-eslint/types': 8.72.2
       eslint-visitor-keys: 5.0.1
 
-  '@uilo/cli-docs@0.3.1':
+  '@uilo/cli-docs@0.3.4(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)':
     dependencies:
+      '@uilo/config': 0.2.0(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       typescript: 5.9.3
+    transitivePeerDependencies:
+      - '@playwright/test'
+      - '@typescript-eslint/utils'
+      - '@vitejs/plugin-vue'
+      - eslint-import-resolver-node
+      - jiti
+      - supports-color
+      - vite
+      - vitest
 
-  '@uilo/cli-publish@0.1.0': {}
+  '@uilo/cli-publish@0.1.1': {}
 
   '@uilo/config@0.2.0(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)':
     dependencies:
@@ -4662,55 +4673,139 @@ snapshots:
       - supports-color
       - typescript
 
-  '@uilo/kit-button@0.2.0(vue@3.5.13(typescript@5.9.3))':
+  '@uilo/kit-button@0.2.1(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)(vue@3.5.13(typescript@5.9.3))':
     dependencies:
-      '@uilo/kit-config': 0.1.1(vue@3.5.13(typescript@5.9.3))
-      '@uilo/kit-style': 0.1.0
-      '@uilo/kit-tokens': 0.1.1
+      '@uilo/kit-config': 0.1.3(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)(vue@3.5.13(typescript@5.9.3))
+      '@uilo/kit-style': 0.1.1(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@uilo/kit-tokens': 0.1.3(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       vue: 3.5.13(typescript@5.9.3)
+    transitivePeerDependencies:
+      - '@playwright/test'
+      - '@typescript-eslint/utils'
+      - '@vitejs/plugin-vue'
+      - eslint-import-resolver-node
+      - jiti
+      - supports-color
+      - typescript
+      - vite
+      - vitest
 
-  '@uilo/kit-carousel@0.2.0(vue@3.5.13(typescript@5.9.3))':
+  '@uilo/kit-carousel@0.2.1(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)(vue@3.5.13(typescript@5.9.3))':
     dependencies:
-      '@uilo/kit-config': 0.1.1(vue@3.5.13(typescript@5.9.3))
-      '@uilo/kit-image': 0.2.0(vue@3.5.13(typescript@5.9.3))
-      '@uilo/kit-style': 0.1.0
-      '@uilo/kit-tokens': 0.1.1
-      '@uilo/kit-use-controllable-state': 0.1.1(vue@3.5.13(typescript@5.9.3))
+      '@uilo/kit-config': 0.1.3(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)(vue@3.5.13(typescript@5.9.3))
+      '@uilo/kit-image': 0.2.0(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)(vue@3.5.13(typescript@5.9.3))
+      '@uilo/kit-style': 0.1.1(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@uilo/kit-tokens': 0.1.3(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@uilo/kit-use-controllable-state': 0.1.2(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)(vue@3.5.13(typescript@5.9.3))
       vue: 3.5.13(typescript@5.9.3)
+    transitivePeerDependencies:
+      - '@playwright/test'
+      - '@typescript-eslint/utils'
+      - '@vitejs/plugin-vue'
+      - eslint-import-resolver-node
+      - jiti
+      - supports-color
+      - typescript
+      - vite
+      - vitest
 
-  '@uilo/kit-config@0.1.1(vue@3.5.13(typescript@5.9.3))':
+  '@uilo/kit-config@0.1.3(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)(vue@3.5.13(typescript@5.9.3))':
     dependencies:
-      '@uilo/kit-overlay': 0.1.1(vue@3.5.13(typescript@5.9.3))
-      '@uilo/kit-style': 0.1.0
-      '@uilo/kit-tokens': 0.1.1
+      '@uilo/kit-overlay': 0.1.2(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)(vue@3.5.13(typescript@5.9.3))
+      '@uilo/kit-style': 0.1.1(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@uilo/kit-tokens': 0.1.3(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       vue: 3.5.13(typescript@5.9.3)
+    transitivePeerDependencies:
+      - '@playwright/test'
+      - '@typescript-eslint/utils'
+      - '@vitejs/plugin-vue'
+      - eslint-import-resolver-node
+      - jiti
+      - supports-color
+      - typescript
+      - vite
+      - vitest
 
-  '@uilo/kit-image@0.2.0(vue@3.5.13(typescript@5.9.3))':
+  '@uilo/kit-image@0.2.0(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)(vue@3.5.13(typescript@5.9.3))':
     dependencies:
-      '@uilo/kit-config': 0.1.1(vue@3.5.13(typescript@5.9.3))
-      '@uilo/kit-style': 0.1.0
-      '@uilo/kit-tokens': 0.1.1
+      '@uilo/kit-config': 0.1.3(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)(vue@3.5.13(typescript@5.9.3))
+      '@uilo/kit-style': 0.1.1(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@uilo/kit-tokens': 0.1.3(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       vue: 3.5.13(typescript@5.9.3)
+    transitivePeerDependencies:
+      - '@playwright/test'
+      - '@typescript-eslint/utils'
+      - '@vitejs/plugin-vue'
+      - eslint-import-resolver-node
+      - jiti
+      - supports-color
+      - typescript
+      - vite
+      - vitest
 
-  '@uilo/kit-overlay@0.1.1(vue@3.5.13(typescript@5.9.3))':
+  '@uilo/kit-overlay@0.1.2(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)(vue@3.5.13(typescript@5.9.3))':
     dependencies:
-      '@uilo/kit-style': 0.1.0
-      '@uilo/kit-tokens': 0.1.1
+      '@uilo/kit-style': 0.1.1(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@uilo/kit-tokens': 0.1.3(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       vue: 3.5.13(typescript@5.9.3)
+    transitivePeerDependencies:
+      - '@playwright/test'
+      - '@typescript-eslint/utils'
+      - '@vitejs/plugin-vue'
+      - eslint-import-resolver-node
+      - jiti
+      - supports-color
+      - typescript
+      - vite
+      - vitest
 
-  '@uilo/kit-style@0.1.0':
+  '@uilo/kit-style@0.1.1(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)':
     dependencies:
-      '@uilo/kit-tokens': 0.1.1
+      '@uilo/kit-tokens': 0.1.3(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+    transitivePeerDependencies:
+      - '@playwright/test'
+      - '@typescript-eslint/utils'
+      - '@vitejs/plugin-vue'
+      - eslint-import-resolver-node
+      - jiti
+      - supports-color
+      - typescript
+      - vite
+      - vitest
 
-  '@uilo/kit-sub-components@0.1.0': {}
+  '@uilo/kit-sub-components@0.1.1': {}
 
-  '@uilo/kit-tokens@0.1.1': {}
-
-  '@uilo/kit-use-controllable-state@0.1.1(vue@3.5.13(typescript@5.9.3))':
+  '@uilo/kit-tokens@0.1.3(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)':
     dependencies:
+      '@uilo/config': 0.2.0(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+    transitivePeerDependencies:
+      - '@playwright/test'
+      - '@typescript-eslint/utils'
+      - '@vitejs/plugin-vue'
+      - eslint-import-resolver-node
+      - jiti
+      - supports-color
+      - typescript
+      - vite
+      - vitest
+
+  '@uilo/kit-use-controllable-state@0.1.2(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)(vue@3.5.13(typescript@5.9.3))':
+    dependencies:
+      '@uilo/kit-style': 0.1.1(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@uilo/kit-tokens': 0.1.3(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       vue: 3.5.13(typescript@5.9.3)
+    transitivePeerDependencies:
+      - '@playwright/test'
+      - '@typescript-eslint/utils'
+      - '@vitejs/plugin-vue'
+      - eslint-import-resolver-node
+      - jiti
+      - supports-color
+      - typescript
+      - vite
+      - vitest
 
-  '@uilo/test-utils@0.1.0(@playwright/test@1.65.1)':
+  '@uilo/test-utils@0.1.1(@playwright/test@1.65.1)':
     optionalDependencies:
       '@playwright/test': 1.65.1
 
