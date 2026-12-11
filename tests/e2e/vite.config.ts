@@ -1,4 +1,4 @@
-import { componentSelfAlias } from '@uilo/cli-config';
+import { componentSelfAlias } from '@uilo/config';
 import vue from '@vitejs/plugin-vue';
 import { defineConfig } from 'vite';
 
