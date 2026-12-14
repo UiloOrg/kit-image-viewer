@@ -16,7 +16,7 @@
 - 分类：浮层
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-image-viewer](https://github.com/UiloOrg/kit-image-viewer)
-- 文档：[uilo.dev/zh-CN/components/image-viewer](https://uilo.dev/zh-CN/components/image-viewer)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/image-viewer](https://uiloorg.github.io/kit/zh-CN/components/image-viewer)
 
 ## 安装
 
