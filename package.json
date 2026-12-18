@@ -90,20 +90,5 @@
     "@uilo/kit-sub-components": "^0.1.2",
     "@uilo/kit-tokens": "^0.1.4",
     "@uilo/kit-use-controllable-state": "^0.1.3"
-  },
-  "uilo": {
-    "name": "UImageViewer",
-    "since": "0.1.0",
-    "examplesOrder": [
-      "BasicDemo",
-      "NumberDemo",
-      "OptionsDemo"
-    ],
-    "readmeBanner": {
-      "light": "./assets/uilo-kit-lockup.svg",
-      "dark": "./assets/uilo-kit-lockup-dark.svg",
-      "alt": "Uilo Kit",
-      "width": 168
-    }
   }
 }
