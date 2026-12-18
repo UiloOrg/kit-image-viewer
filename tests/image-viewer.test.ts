@@ -2,7 +2,7 @@ import { enableAutoUnmount, mount, type VueWrapper } from '@vue/test-utils';
 import { nextTick } from 'vue';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import UImageViewer from '../src/UImageViewer.vue';
+import { UImageViewer } from '../src';
 
 const images = [
   { src: 'a.png', alt: 'A' },
@@ -322,6 +322,18 @@ describe('UImageViewer', () => {
     expect(dialog()?.querySelector('.u-image-viewer__indicators')?.textContent).toContain('1 / 3');
     await wrapper.setProps({ indicators: 'point' });
     expect(dialog()?.querySelectorAll('.u-image-viewer__point')).toHaveLength(3);
+  });
+
+  it('点击指示器跳转到对应图片', async () => {
+    const wrapper = mountViewer({
+      props: { images, open: true },
+      attachTo: document.body,
+    });
+    const points = dialog()?.querySelectorAll<HTMLElement>('.u-image-viewer__point') ?? [];
+    points[2]?.click();
+    await nextTick();
+    expect(wrapper.emitted('update:index')?.[0]).toEqual([2]);
+    expect(wrapper.emitted('change')?.[0]).toEqual([2]);
   });
 
   it('默认点击背景不关闭，显式开启后关闭', async () => {
