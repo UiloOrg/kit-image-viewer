@@ -1,6 +1,8 @@
 import { defineUiloConfig } from '@uilo/config/docs';
+import { component } from '@uilo/config/rules';
 
 export default defineUiloConfig({
+  rules: component,
   docs: {
     package: {
       kind: 'component',

@@ -27,11 +27,11 @@
     "test:coverage": "vitest run --coverage --coverage.reportsDirectory=coverage --coverage.reporter=json-summary --coverage.reporter=text",
     "format:check": "prettier --check .",
     "prepare": "simple-git-hooks",
-    "test:rules": "uilo-rules index --write && uilo-rules validate && uilo-rules check-rules && uilo-rules index --check && uilo-rules check",
+    "test:rules": "uilo-rules check",
     "ci": "uilo-ci",
     "dev": "vite build --watch",
     "test:watch": "vitest",
-    "docs:gen": "uilo-docs --root . --standalone && prettier --write README.md README.zh-CN.md",
+    "docs:gen": "uilo-docs readme --root . && prettier --write README.md README.zh-CN.md",
     "test:e2e": "playwright test",
     "changelog": "pnpm changelog:en && pnpm changelog:zh",
     "changelog:en": "conventional-changelog -p conventionalcommits -r 0 -o CHANGELOG.md",
@@ -43,7 +43,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1",
-    "@uilo/cli-docs": "^0.3.5",
+    "@uilo/cli-docs": "^0.5.1",
     "@uilo/kit-button": "^0.2.2",
     "@uilo/test-utils": "^0.1.2",
     "@vitejs/plugin-vue": "^5.2.1",
@@ -64,8 +64,8 @@
     "vue": "3.5.13",
     "vue-tsc": "^2.2.0",
     "@uilo/cli-publish": "^0.1.2",
-    "@uilo/config": "^0.2.12",
-    "@uilo/cli-rules": "^0.2.0",
+    "@uilo/config": "^0.2.20",
+    "@uilo/cli-rules": "^0.3.0",
     "@uilo/cli-ci": "^0.1.0"
   },
   "simple-git-hooks": {
