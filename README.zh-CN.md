@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-image-viewer/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 全屏图片查看：双指/滚轮缩放、旋转、触摸滑动与方向键切换、点/数字指示器、Esc 关闭、焦点循环与焦点恢复，支持内联预览与减少动画偏好。
 
 - 分类：浮层
