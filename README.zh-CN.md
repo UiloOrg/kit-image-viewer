@@ -12,7 +12,6 @@
 全屏图片查看：双指/滚轮缩放、旋转、触摸滑动与方向键切换、点/数字指示器、Esc 关闭、焦点循环与焦点恢复，支持内联预览与减少动画偏好。
 
 - 分类：浮层
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-image-viewer](https://github.com/UiloOrg/kit-image-viewer)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/image-viewer](https://uiloorg.github.io/kit/zh-CN/components/image-viewer)
 

@@ -12,7 +12,6 @@ English | [简体中文](https://github.com/UiloOrg/kit-image-viewer/blob/main/R
 Fullscreen image viewer with pinch and wheel zoom, rotate, swipe and keyboard navigation, dot/number indicators, Escape close, focus trap and restore, inline preview and reduced-motion support.
 
 - Category: Overlay
-- Since: 0.1.0
 - Repository: [UiloOrg/kit-image-viewer](https://github.com/UiloOrg/kit-image-viewer)
 - Documentation: [uiloorg.github.io/kit/components/image-viewer](https://uiloorg.github.io/kit/components/image-viewer)
 
