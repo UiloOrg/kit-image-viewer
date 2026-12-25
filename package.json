@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-image-viewer",
   "version": "1.0.0",
-  "description": "Uilo 前端浮层 UImageViewer 图片查看器",
+  "description": "UImageViewer image viewer for Uilo overlays",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

@@ -13,8 +13,8 @@ export default defineUiloConfig({
       category: { 'zh-CN': '浮层', 'en-US': 'Overlay' },
       examplesOrder: ['BasicDemo', 'NumberDemo', 'OptionsDemo'],
       readmeBanner: {
-        light: './assets/uilo-kit-lockup.svg',
-        dark: './assets/uilo-kit-lockup-dark.svg',
+        light: '/brand/uilo-kit-lockup.svg',
+        dark: '/brand/uilo-kit-lockup-dark.svg',
         alt: 'Uilo Kit',
         width: 168,
       },
