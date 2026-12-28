@@ -389,13 +389,3 @@ string | { src: string; alt?: string }
 | --------- | ------------------------------ | ------ | ------------------------------------------------------------------- |
 | `props?`  | `Partial<CarouselProps>`       | `—`    | 轮播 props；`items`、`index`、`indicators`、`arrows` 由查看器接管。 |
 | `events?` | `EventHandlers<CarouselEmits>` | `—`    | 轮播事件。                                                          |
-
-#### `EventHandlers`
-
-事件处理器映射：把 emits 声明转换为同名处理函数的可选集合。
-
-```ts
-{
-  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
-}
-```

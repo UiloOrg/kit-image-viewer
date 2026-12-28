@@ -1,4 +1,6 @@
-## 0.2.0 (2026-12-09)
+## [1.0.1](https://github.com/UiloOrg/kit-image-viewer/compare/v1.0.0...v1.0.1) (2026-12-28)
+
+## [1.0.0](https://github.com/UiloOrg/kit-image-viewer/compare/ec27449f46219210e6a7a8757b7a15940ca5c353...v1.0.0) (2026-12-25)
 
 ### 新功能
 
@@ -7,8 +9,10 @@
 * **overlay:** 完善 image-viewer 组件实现、示例与文档 ([2de955b](https://github.com/UiloOrg/kit-image-viewer/commit/2de955b138b943a3563f57d4381f8f8e756395b7))
 * 优化关闭按钮与工具栏图标，支持滑动与双指缩放 ([4605861](https://github.com/UiloOrg/kit-image-viewer/commit/4605861c169e135c3e9fa85b3220cef76a344b22))
 * 同步图片查看器实现与移动端测试 ([1432697](https://github.com/UiloOrg/kit-image-viewer/commit/1432697228cfb15827aa8668518702efaebe14aa))
+* 接入 conventional-changelog 双语更新日志 ([098d132](https://github.com/UiloOrg/kit-image-viewer/commit/098d132abb5acf77326f8e73950563644b78cbd6))
 * 接入轮播组件并支持内部轮播透传 ([8455779](https://github.com/UiloOrg/kit-image-viewer/commit/845577976cacb53f8044a009cf053e752561b6e5))
 * 新增 UImageViewer 图片查看器 ([ec27449](https://github.com/UiloOrg/kit-image-viewer/commit/ec27449f46219210e6a7a8757b7a15940ca5c353))
+* 适配响应式单位、移动端交互与品牌资源 ([da47248](https://github.com/UiloOrg/kit-image-viewer/commit/da47248a6edeb1411fbc893a18df250b9e73f8ec))
 
 ### 缺陷修复
 

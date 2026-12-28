@@ -391,11 +391,3 @@ Internal carousel configuration.
 | --------- | ------------------------------ | ------- | ------------------------------------------------------------------------------------------ |
 | `props?`  | `Partial<CarouselProps>`       | `—`     | Carousel props; `items`, `index`, `indicators`, and `arrows` are controlled by the viewer. |
 | `events?` | `EventHandlers<CarouselEmits>` | `—`     | Carousel events.                                                                           |
-
-#### `EventHandlers`
-
-```ts
-{
-  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
-}
-```
