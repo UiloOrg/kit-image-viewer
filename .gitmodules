@@ -9,3 +9,19 @@
 [submodule "docs/agents/frontend"]
 	path = docs/agents/frontend
 	url = https://github.com/UiloOrg/agent-rules-frontend-zh.git
+[submodule "docs/agents.custom/core"]
+	path = docs/agents.custom/core
+	url = https://github.com/UiloOrg/agent-rules-core-custom.git
+	update = none
+[submodule "docs/agents.custom/frontend"]
+	path = docs/agents.custom/frontend
+	url = https://github.com/UiloOrg/agent-rules-frontend-custom.git
+	update = none
+[submodule "docs/agents.custom/private"]
+	path = docs/agents.custom/private
+	url = https://github.com/UiloOrg/agent-rules-private.git
+	update = none
+[submodule "docs/agents.custom/testing"]
+	path = docs/agents.custom/testing
+	url = https://github.com/UiloOrg/agent-rules-testing-custom.git
+	update = none
