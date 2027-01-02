@@ -37,7 +37,7 @@
     "changelog:en": "conventional-changelog -p conventionalcommits -r 0 -o CHANGELOG.md",
     "changelog:zh": "conventional-changelog -p conventionalcommits -r 0 -n changelog.zh-CN.config.mjs -o CHANGELOG.zh-CN.md",
     "prepack": "pnpm run build",
-    "prepublishOnly": "pnpm test"
+    "prepublishOnly": "uilo-release prepublish-guard"
   },
   "peerDependencies": {
     "vue": "^3.5.0"
@@ -66,7 +66,8 @@
     "vue-tsc": "^2.2.0",
     "@uilo/config": "^1.0.0",
     "@uilo/cli-agents-md": "^1.0.0",
-    "@uilo/cli-ci": "^1.0.0"
+    "@uilo/cli-ci": "^1.0.0",
+    "@uilo/cli-publish": "^1.0.0"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged && pnpm exec uilo-agents-md check --only bootstrap",
